@@ -6,19 +6,30 @@ import pandas as pd
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.services.network_processor import process_network_dataframe
 
-# Initialize NexGuard API
+
+# =========================================================
+# NEXGUARD API
+# =========================================================
+
 app = FastAPI(
     title="NexGuard API",
     description="AI-powered Network Security and Attack Forecasting Platform",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 
-# Frontend connection
+# =========================================================
+# CORS CONFIGURATION
+# =========================================================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
@@ -28,27 +39,11 @@ app.add_middleware(
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 
 
-@app.get("/")
-async def root():
-    return {
-        "name": "NexGuard API",
-        "status": "running",
-        "version": "0.1.0",
-    }
+# =========================================================
+# COMMON CSV LOADER
+# =========================================================
 
-
-@app.get("/api/v1/health")
-async def health_check():
-    return {
-        "status": "ok",
-        "service": "nexguard-api",
-        "version": "0.1.0",
-        "message": "NexGuard backend is running.",
-    }
-
-
-@app.post("/api/v1/ingest/csv")
-async def ingest_csv(file: UploadFile = File(...)):
+async def load_csv(file: UploadFile):
 
     filename = file.filename or "uploaded.csv"
 
@@ -59,6 +54,8 @@ async def ingest_csv(file: UploadFile = File(...)):
         )
 
     content = await file.read(MAX_UPLOAD_BYTES + 1)
+
+    await file.close()
 
     if len(content) > MAX_UPLOAD_BYTES:
         raise HTTPException(
@@ -76,6 +73,7 @@ async def ingest_csv(file: UploadFile = File(...)):
         df = pd.read_csv(
             BytesIO(content),
             encoding="utf-8-sig",
+            on_bad_lines="error",
         )
 
     except (
@@ -95,6 +93,47 @@ async def ingest_csv(file: UploadFile = File(...)):
             detail="CSV contains no usable records.",
         )
 
+    return filename, df
+
+
+# =========================================================
+# ROOT ENDPOINT
+# =========================================================
+
+@app.get("/")
+async def root():
+
+    return {
+        "name": "NexGuard API",
+        "status": "running",
+        "version": "0.2.0",
+    }
+
+
+# =========================================================
+# HEALTH CHECK
+# =========================================================
+
+@app.get("/api/v1/health")
+async def health_check():
+
+    return {
+        "status": "ok",
+        "service": "nexguard-api",
+        "version": "0.2.0",
+        "message": "NexGuard backend is running.",
+    }
+
+
+# =========================================================
+# CSV VALIDATION
+# =========================================================
+
+@app.post("/api/v1/ingest/csv")
+async def ingest_csv(file: UploadFile = File(...)):
+
+    filename, df = await load_csv(file)
+
     return {
         "status": "validated",
         "filename": filename,
@@ -102,5 +141,31 @@ async def ingest_csv(file: UploadFile = File(...)):
         "column_count": int(len(df.columns)),
         "columns": [str(column) for column in df.columns],
         "storage": "not_stored",
-        "message": "CSV validated successfully. AI analysis is pending.",
+        "message": (
+            "CSV validated successfully. "
+            "AI analysis is pending."
+        ),
     }
+
+
+# =========================================================
+# NETWORK DATA PROCESSING
+# =========================================================
+
+@app.post("/api/v1/process/csv")
+async def process_csv(file: UploadFile = File(...)):
+
+    filename, df = await load_csv(file)
+
+    try:
+        result = process_network_dataframe(df)
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=422,
+            detail=str(error),
+        )
+
+    result["filename"] = filename
+
+    return result
