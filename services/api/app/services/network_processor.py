@@ -5,6 +5,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from app.services.timestamps import DateOrder, parse_timestamps
 
 # =========================================================
 # NEXGUARD NETWORK DATA PROCESSOR
@@ -143,6 +144,7 @@ def is_private_ip(value) -> bool:
 
 def process_network_dataframe(
     original_df: pd.DataFrame,
+    date_order: DateOrder | None = None,
 ) -> dict:
 
     if original_df.empty:
@@ -157,11 +159,7 @@ def process_network_dataframe(
     # A. TIMESTAMP VALIDATION
     # -----------------------------------------------------
 
-    timestamp = pd.to_datetime(
-        df["timestamp"],
-        errors="coerce",
-        utc=True,
-    )
+    timestamp = parse_timestamps(df["timestamp"], date_order)
 
     # -----------------------------------------------------
     # B. IP VALIDATION
@@ -325,7 +323,7 @@ def process_network_dataframe(
 
     clean["hour_of_day"] = clean["timestamp"].dt.hour
 
-    clean["day_of_week"] = clean["timestamp"].dt.dayofweek
+    clean["day_of_week"] = clean["timestamp"].dt.day_of_week
 
     clean["is_src_private"] = clean["src_ip"].map(
         is_private_ip
