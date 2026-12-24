@@ -1,0 +1,481 @@
+{
+  "files": [
+    {
+      "name": "UNSW-NB15_1.csv",
+      "rows": 700001,
+      "start": "2015-01-22T11:49:37+00:00",
+      "end": "2015-01-22T19:44:02+00:00",
+      "backward_time_steps": 107672
+    },
+    {
+      "name": "UNSW-NB15_2.csv",
+      "rows": 700001,
+      "start": "2015-01-22T19:43:15+00:00",
+      "end": "2015-02-18T03:45:29+00:00",
+      "backward_time_steps": 100934
+    },
+    {
+      "name": "UNSW-NB15_3.csv",
+      "rows": 700001,
+      "start": "2015-02-18T03:44:59+00:00",
+      "end": "2015-02-18T09:00:09+00:00",
+      "backward_time_steps": 84935
+    },
+    {
+      "name": "UNSW-NB15_4.csv",
+      "rows": 440044,
+      "start": "2015-02-18T08:59:44+00:00",
+      "end": "2015-02-18T12:21:08+00:00",
+      "backward_time_steps": 52290
+    }
+  ],
+  "total_rows": 2540047,
+  "categories": {
+    "Normal": 2218764,
+    "Generic": 215481,
+    "Exploits": 44525,
+    "Fuzzers": 24246,
+    "DoS": 16353,
+    "Reconnaissance": 13987,
+    "Analysis": 2677,
+    "Backdoor": 2329,
+    "Shellcode": 1511,
+    "Worms": 174
+  },
+  "raw_label_spellings": {
+    "<blank>": 2218764,
+    "Generic": 215481,
+    "Exploits": 44525,
+    " Fuzzers ": 19195,
+    "DoS": 16353,
+    " Reconnaissance ": 12228,
+    " Fuzzers": 5051,
+    "Analysis": 2677,
+    "Backdoor": 1795,
+    "Reconnaissance": 1759,
+    " Shellcode ": 1288,
+    "Backdoors": 534,
+    "Shellcode": 223,
+    "Worms": 174
+  },
+  "label_category_disagreements": 0,
+  "missing": {
+    "ct_flw_http_mthd": 1348145,
+    "is_ftp_login": 1429879,
+    "attack_cat": 2218764
+  },
+  "unparseable_numeric": {
+    "sport": 8,
+    "dsport": 304,
+    "ct_ftp_cmd": 1429879
+  },
+  "infinite": {},
+  "exact_duplicate_rows": 480633,
+  "duplicate_rows_ignoring_identifiers": 523185,
+  "categories_by_hour": {
+    "2015-01-22T11Z": {
+      "DoS": 49,
+      "Exploits": 371,
+      "Fuzzers": 522,
+      "Generic": 44,
+      "Normal": 13663,
+      "Reconnaissance": 141,
+      "Shellcode": 20,
+      "Worms": 3
+    },
+    "2015-01-22T12Z": {
+      "Analysis": 466,
+      "Backdoor": 504,
+      "DoS": 868,
+      "Exploits": 3296,
+      "Fuzzers": 3143,
+      "Generic": 2439,
+      "Normal": 84555,
+      "Reconnaissance": 888,
+      "Shellcode": 115,
+      "Worms": 15
+    },
+    "2015-01-22T13Z": {
+      "Analysis": 60,
+      "Backdoor": 30,
+      "DoS": 250,
+      "Exploits": 1742,
+      "Fuzzers": 1386,
+      "Generic": 5039,
+      "Normal": 83408,
+      "Reconnaissance": 730,
+      "Shellcode": 88,
+      "Worms": 6
+    },
+    "2015-01-22T14Z": {
+      "Normal": 79970
+    },
+    "2015-01-22T15Z": {
+      "Normal": 76523
+    },
+    "2015-01-22T16Z": {
+      "Normal": 135982
+    },
+    "2015-01-22T17Z": {
+      "Normal": 81189
+    },
+    "2015-01-22T18Z": {
+      "Normal": 79460
+    },
+    "2015-01-22T19Z": {
+      "Normal": 63252
+    },
+    "2015-01-22T20Z": {
+      "Normal": 81575
+    },
+    "2015-01-22T21Z": {
+      "Normal": 86092
+    },
+    "2015-01-22T22Z": {
+      "Normal": 79546
+    },
+    "2015-01-22T23Z": {
+      "Normal": 85433
+    },
+    "2015-01-23T00Z": {
+      "Normal": 34340
+    },
+    "2015-02-18T00Z": {
+      "Analysis": 3,
+      "Backdoor": 8,
+      "DoS": 88,
+      "Exploits": 414,
+      "Fuzzers": 373,
+      "Generic": 55,
+      "Normal": 15590,
+      "Reconnaissance": 156,
+      "Shellcode": 20,
+      "Worms": 3
+    },
+    "2015-02-18T01Z": {
+      "Analysis": 254,
+      "Backdoor": 282,
+      "DoS": 2340,
+      "Exploits": 3812,
+      "Fuzzers": 1206,
+      "Generic": 11611,
+      "Normal": 83635,
+      "Reconnaissance": 1105,
+      "Shellcode": 105,
+      "Worms": 14
+    },
+    "2015-02-18T02Z": {
+      "Analysis": 96,
+      "Backdoor": 55,
+      "DoS": 422,
+      "Exploits": 2381,
+      "Fuzzers": 1890,
+      "Generic": 6140,
+      "Normal": 86334,
+      "Reconnaissance": 909,
+      "Shellcode": 113,
+      "Worms": 10
+    },
+    "2015-02-18T03Z": {
+      "Analysis": 257,
+      "Backdoor": 35,
+      "DoS": 1882,
+      "Exploits": 5040,
+      "Fuzzers": 1586,
+      "Generic": 21536,
+      "Normal": 106785,
+      "Reconnaissance": 1179,
+      "Shellcode": 113,
+      "Worms": 17
+    },
+    "2015-02-18T04Z": {
+      "Analysis": 84,
+      "Backdoor": 57,
+      "DoS": 422,
+      "Exploits": 2316,
+      "Fuzzers": 1982,
+      "Generic": 22143,
+      "Normal": 105255,
+      "Reconnaissance": 924,
+      "Shellcode": 115,
+      "Worms": 10
+    },
+    "2015-02-18T05Z": {
+      "Analysis": 252,
+      "Backdoor": 287,
+      "DoS": 1875,
+      "Exploits": 4767,
+      "Fuzzers": 1336,
+      "Generic": 30196,
+      "Normal": 98736,
+      "Reconnaissance": 1175,
+      "Shellcode": 111,
+      "Worms": 16
+    },
+    "2015-02-18T06Z": {
+      "Analysis": 187,
+      "Backdoor": 58,
+      "DoS": 442,
+      "Exploits": 2348,
+      "Fuzzers": 1925,
+      "Generic": 14575,
+      "Normal": 93088,
+      "Reconnaissance": 934,
+      "Shellcode": 116,
+      "Worms": 9
+    },
+    "2015-02-18T07Z": {
+      "Analysis": 263,
+      "Backdoor": 290,
+      "DoS": 2373,
+      "Exploits": 4286,
+      "Fuzzers": 1558,
+      "Generic": 24779,
+      "Normal": 114183,
+      "Reconnaissance": 1427,
+      "Shellcode": 116,
+      "Worms": 15
+    },
+    "2015-02-18T08Z": {
+      "Analysis": 85,
+      "Backdoor": 56,
+      "DoS": 435,
+      "Exploits": 2311,
+      "Fuzzers": 1949,
+      "Generic": 15043,
+      "Normal": 98824,
+      "Reconnaissance": 887,
+      "Shellcode": 107,
+      "Worms": 13
+    },
+    "2015-02-18T09Z": {
+      "Analysis": 258,
+      "Backdoor": 292,
+      "DoS": 2122,
+      "Exploits": 4503,
+      "Fuzzers": 1309,
+      "Generic": 20973,
+      "Normal": 109239,
+      "Reconnaissance": 1166,
+      "Shellcode": 116,
+      "Worms": 16
+    },
+    "2015-02-18T10Z": {
+      "Analysis": 89,
+      "Backdoor": 57,
+      "DoS": 444,
+      "Exploits": 2216,
+      "Fuzzers": 1780,
+      "Generic": 13122,
+      "Normal": 98937,
+      "Reconnaissance": 845,
+      "Shellcode": 102,
+      "Worms": 10
+    },
+    "2015-02-18T11Z": {
+      "Analysis": 254,
+      "Backdoor": 288,
+      "DoS": 2122,
+      "Exploits": 3741,
+      "Fuzzers": 1648,
+      "Generic": 20327,
+      "Normal": 103021,
+      "Reconnaissance": 1162,
+      "Shellcode": 115,
+      "Worms": 15
+    },
+    "2015-02-18T12Z": {
+      "Analysis": 69,
+      "Backdoor": 30,
+      "DoS": 219,
+      "Exploits": 981,
+      "Fuzzers": 653,
+      "Generic": 7459,
+      "Normal": 40149,
+      "Reconnaissance": 359,
+      "Shellcode": 39,
+      "Worms": 2
+    }
+  },
+  "label_by_source_ip": {
+    "10.40.170.2": {
+      "0": 2094
+    },
+    "10.40.182.1": {
+      "0": 3984
+    },
+    "10.40.182.3": {
+      "0": 2105
+    },
+    "10.40.182.6": {
+      "0": 3492
+    },
+    "10.40.85.1": {
+      "0": 4018
+    },
+    "10.40.85.10": {
+      "0": 793
+    },
+    "10.40.85.30": {
+      "0": 2138
+    },
+    "127.0.0.1": {
+      "0": 1
+    },
+    "149.171.126.0": {
+      "0": 261
+    },
+    "149.171.126.1": {
+      "0": 311
+    },
+    "149.171.126.10": {
+      "0": 30365
+    },
+    "149.171.126.11": {
+      "0": 28
+    },
+    "149.171.126.12": {
+      "0": 16082
+    },
+    "149.171.126.13": {
+      "0": 218
+    },
+    "149.171.126.14": {
+      "0": 41047
+    },
+    "149.171.126.15": {
+      "0": 44883
+    },
+    "149.171.126.16": {
+      "0": 9
+    },
+    "149.171.126.17": {
+      "0": 22
+    },
+    "149.171.126.18": {
+      "0": 81680
+    },
+    "149.171.126.19": {
+      "0": 21
+    },
+    "149.171.126.2": {
+      "0": 295
+    },
+    "149.171.126.3": {
+      "0": 311
+    },
+    "149.171.126.4": {
+      "0": 300
+    },
+    "149.171.126.5": {
+      "0": 339
+    },
+    "149.171.126.6": {
+      "0": 298
+    },
+    "149.171.126.7": {
+      "0": 270
+    },
+    "149.171.126.8": {
+      "0": 291
+    },
+    "149.171.126.9": {
+      "0": 285
+    },
+    "175.45.176.0": {
+      "0": 8720,
+      "1": 74279
+    },
+    "175.45.176.1": {
+      "0": 10090,
+      "1": 117908
+    },
+    "175.45.176.2": {
+      "0": 9348,
+      "1": 22678
+    },
+    "175.45.176.3": {
+      "0": 12255,
+      "1": 106418
+    },
+    "192.168.241.243": {
+      "0": 108
+    },
+    "59.166.0.0": {
+      "0": 197528
+    },
+    "59.166.0.1": {
+      "0": 197680
+    },
+    "59.166.0.2": {
+      "0": 197550
+    },
+    "59.166.0.3": {
+      "0": 195953
+    },
+    "59.166.0.4": {
+      "0": 197959
+    },
+    "59.166.0.5": {
+      "0": 197626
+    },
+    "59.166.0.6": {
+      "0": 189419
+    },
+    "59.166.0.7": {
+      "0": 189059
+    },
+    "59.166.0.8": {
+      "0": 189341
+    },
+    "59.166.0.9": {
+      "0": 190187
+    }
+  },
+  "label_by_source_ttl": {
+    "0": {
+      "0": 10073,
+      "1": 375
+    },
+    "1": {
+      "0": 4520
+    },
+    "29": {
+      "0": 2736
+    },
+    "30": {
+      "0": 225
+    },
+    "31": {
+      "0": 1940700
+    },
+    "32": {
+      "0": 1602
+    },
+    "60": {
+      "0": 214255
+    },
+    "62": {
+      "0": 7260,
+      "1": 22703
+    },
+    "63": {
+      "0": 525,
+      "1": 1
+    },
+    "64": {
+      "0": 3625
+    },
+    "252": {
+      "0": 84
+    },
+    "254": {
+      "0": 33120,
+      "1": 298168
+    },
+    "255": {
+      "0": 39,
+      "1": 36
+    }
+  }
+}

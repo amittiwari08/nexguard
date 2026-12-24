@@ -1,0 +1,100 @@
+{
+  "validation_start": "2015-02-18T08:00:00+00:00",
+  "test_start": "2015-02-18T10:00:00+00:00",
+  "gap_seconds": 60,
+  "exact_duplicates_removed": 480633,
+  "rows_removed_in_gaps": 3185,
+  "features": [
+    "dur",
+    "sbytes",
+    "dbytes",
+    "sttl",
+    "dttl",
+    "sloss",
+    "dloss",
+    "sload",
+    "dload",
+    "spkts",
+    "dpkts",
+    "swin",
+    "dwin",
+    "smeansz",
+    "dmeansz",
+    "trans_depth",
+    "res_bdy_len",
+    "sjit",
+    "djit",
+    "sintpkt",
+    "dintpkt",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "is_sm_ips_ports",
+    "ct_state_ttl",
+    "ct_flw_http_mthd",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_srv_src",
+    "ct_srv_dst",
+    "ct_dst_ltm",
+    "ct_src_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "proto",
+    "state",
+    "service"
+  ],
+  "splits": {
+    "train": {
+      "rows": 1664226,
+      "attack_rate": 0.0408,
+      "categories": {
+        "Normal": 1596317,
+        "Exploits": 18853,
+        "Generic": 17051,
+        "Fuzzers": 15097,
+        "Reconnaissance": 9068,
+        "DoS": 3900,
+        "Analysis": 1488,
+        "Backdoor": 1303,
+        "Shellcode": 1032,
+        "Worms": 117
+      }
+    },
+    "validation": {
+      "rows": 179557,
+      "attack_rate": 0.0804,
+      "categories": {
+        "Normal": 165120,
+        "Exploits": 4061,
+        "Generic": 3755,
+        "Fuzzers": 2924,
+        "Reconnaissance": 1986,
+        "DoS": 823,
+        "Backdoor": 327,
+        "Analysis": 314,
+        "Shellcode": 220,
+        "Worms": 27
+      },
+      "share_identical_to_a_train_row": 0.0253
+    },
+    "test": {
+      "rows": 212446,
+      "attack_rate": 0.08,
+      "categories": {
+        "Normal": 195445,
+        "Exploits": 4627,
+        "Generic": 4447,
+        "Fuzzers": 3709,
+        "Reconnaissance": 2277,
+        "DoS": 925,
+        "Analysis": 382,
+        "Backdoor": 352,
+        "Shellcode": 255,
+        "Worms": 27
+      },
+      "share_identical_to_a_train_row": 0.0246
+    }
+  }
+}
