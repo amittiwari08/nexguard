@@ -1,0 +1,186 @@
+{
+  "model": "xgboost_no_ttl",
+  "flows_per_group": 500,
+  "mean_absolute_shap_by_class": {
+    "Analysis": {
+      "proto": 35.869,
+      "smeansz": 13.477,
+      "sload": 7.535,
+      "state": 4.727,
+      "ct_src_dport_ltm": 3.653,
+      "ct_srv_dst": 3.257,
+      "sbytes": 2.259,
+      "ct_srv_src": 2.169
+    },
+    "Backdoor": {
+      "proto": 21.332,
+      "smeansz": 13.943,
+      "state": 12.862,
+      "sbytes": 12.492,
+      "ct_dst_sport_ltm": 5.949,
+      "sload": 5.043,
+      "ct_src_ltm": 5.026,
+      "sjit": 3.702
+    },
+    "DoS": {
+      "proto": 9.212,
+      "sload": 8.195,
+      "ct_dst_sport_ltm": 4.295,
+      "ct_dst_src_ltm": 3.701,
+      "smeansz": 3.275,
+      "dintpkt": 3.254,
+      "sbytes": 2.988,
+      "service": 2.029
+    },
+    "Exploits": {
+      "synack": 2.823,
+      "proto": 2.282,
+      "sbytes": 1.713,
+      "state": 1.666,
+      "spkts": 1.462,
+      "sload": 1.298,
+      "dload": 1.241,
+      "smeansz": 1.047
+    },
+    "Fuzzers": {
+      "proto": 4.216,
+      "state": 1.797,
+      "synack": 1.486,
+      "smeansz": 1.4,
+      "dmeansz": 0.991,
+      "sintpkt": 0.975,
+      "dload": 0.969,
+      "sbytes": 0.94
+    },
+    "Generic": {
+      "sbytes": 97.45,
+      "ct_dst_sport_ltm": 94.019,
+      "sload": 57.033,
+      "ct_srv_src": 8.085,
+      "proto": 4.303,
+      "state": 2.744,
+      "ct_srv_dst": 2.519,
+      "ct_dst_src_ltm": 2.393
+    },
+    "Normal": {
+      "dload": 2.341,
+      "ackdat": 0.575,
+      "proto": 0.437,
+      "tcprtt": 0.328,
+      "sload": 0.307,
+      "sintpkt": 0.3,
+      "synack": 0.288,
+      "smeansz": 0.249
+    },
+    "Reconnaissance": {
+      "dmeansz": 4.559,
+      "state": 4.167,
+      "proto": 3.837,
+      "sload": 2.884,
+      "smeansz": 2.685,
+      "ct_srv_dst": 1.926,
+      "ct_srv_src": 1.698,
+      "sbytes": 1.488
+    },
+    "Shellcode": {
+      "dmeansz": 3.848,
+      "smeansz": 1.898,
+      "ct_srv_dst": 1.663,
+      "sbytes": 1.61,
+      "sload": 1.261,
+      "service": 0.724,
+      "ackdat": 0.248,
+      "ct_src_dport_ltm": 0.245
+    },
+    "Worms": {
+      "ackdat": 2.225,
+      "sbytes": 1.91,
+      "smeansz": 1.594,
+      "service": 1.179,
+      "dmeansz": 0.783,
+      "dbytes": 0.636,
+      "sloss": 0.393,
+      "sload": 0.338
+    }
+  },
+  "normal_score_gap_attacker_minus_other_hosts": {
+    "dload": -1.898,
+    "ackdat": -1.501,
+    "dur": 1.179,
+    "state": 1.068,
+    "tcprtt": -0.69,
+    "swin": 0.544,
+    "sintpkt": 0.474,
+    "synack": -0.309
+  },
+  "examples": [
+    {
+      "actual_class": "Generic",
+      "predicted_class": "Generic",
+      "probability": 1.0,
+      "base_score": 0.05005985498428345,
+      "raw_score": 478.96990966796875,
+      "contributions": [
+        {
+          "feature": "sbytes",
+          "value": 114.0,
+          "shap": 172.7941436767578
+        },
+        {
+          "feature": "ct_dst_sport_ltm",
+          "value": 16.0,
+          "shap": 163.73338317871094
+        },
+        {
+          "feature": "sload",
+          "value": 152000000.0,
+          "shap": 103.67791748046875
+        },
+        {
+          "feature": "ct_srv_src",
+          "value": 16.0,
+          "shap": 24.115718841552734
+        },
+        {
+          "feature": "ct_srv_dst",
+          "value": 16.0,
+          "shap": 3.9864180088043213
+        }
+      ]
+    },
+    {
+      "actual_class": "Fuzzers",
+      "predicted_class": "Fuzzers",
+      "probability": 0.9740871787071228,
+      "base_score": 0.6226867437362671,
+      "raw_score": 7.972512722015381,
+      "contributions": [
+        {
+          "feature": "synack",
+          "value": 0.08281199634075165,
+          "shap": 4.093937397003174
+        },
+        {
+          "feature": "state",
+          "value": "fin",
+          "shap": -2.436140298843384
+        },
+        {
+          "feature": "dmeansz",
+          "value": 95.0,
+          "shap": 1.5357632637023926
+        },
+        {
+          "feature": "dbytes",
+          "value": 756.0,
+          "shap": 0.907039225101471
+        },
+        {
+          "feature": "smeansz",
+          "value": 89.0,
+          "shap": 0.8428965210914612
+        }
+      ]
+    }
+  ]
+}

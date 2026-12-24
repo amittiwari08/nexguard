@@ -12,7 +12,7 @@ Last updated: 2026-12-24
 | 3. Traditional ML | Done: [results](experiments/classical_ml.md) |
 | 4. Deep learning | Done: [results](experiments/deep_learning.md) |
 | 5. Threat forecasting | Done: [results](experiments/forecasting.md) |
-| 6. Explainable AI | Not started |
+| 6. Explainable AI | Done for XGBoost: [results](experiments/explainability.md) |
 | 7. Model-serving API and database | Not started |
 | 8. Dashboard | Prototype only; its metrics are hardcoded samples |
 | 9. Integration testing | Not started |
@@ -51,7 +51,14 @@ Models are trained but not yet connected to the API or dashboard. Read the
 - Uploaded CSVs have 9 columns, while the models need UNSW-NB15's flow features.
 - The dashboard calls `/ingest/csv` only, never `/process/csv`.
 
-## Next step
+## Next milestones
 
-Phase 6: SHAP explanations for XGBoost predictions, then Phase 7: serve the saved models
-through the API.
+In order, one commit each:
+
+1. Fix XGBoost's overconfidence (for example with `max_delta_step`), choosing the setting
+   on validation data. Retrain, then refresh the host check, SHAP report and documents.
+2. API: load the saved models; add model information and comparison endpoints.
+3. API: flow prediction, batch prediction and SHAP explanation endpoints.
+4. API: anomaly and forecast endpoints, plus stored detection history in a database.
+5. Dashboard: separate pages, with sample metrics replaced by API data.
+6. Docker Compose for the web app, API and PostgreSQL, plus continuous integration.

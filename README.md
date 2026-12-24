@@ -4,14 +4,15 @@ A network intrusion detection, anomaly detection and threat forecasting platform
 under active development.
 
 **Current state:** the machine learning pipeline downloads UNSW-NB15, splits it by time,
-trains and compares six
-detection models, and forecasts attack volume. They are not connected to the API or dashboard yet;
-the dashboard still displays sample metrics. See
-[development progress](docs/DEVELOPMENT_PROGRESS.md),
-[traditional ML results](docs/experiments/classical_ml.md) and
-[deep learning results](docs/experiments/deep_learning.md) and
-[forecasting results](docs/experiments/forecasting.md), including an important
-limitation of the dataset.
+trains and compares six detection models, explains predictions with SHAP and forecasts
+attack volume. None of this is connected to the API or dashboard yet; the dashboard still
+displays sample metrics.
+
+- [Development progress](docs/DEVELOPMENT_PROGRESS.md)
+- Results: [traditional ML](docs/experiments/classical_ml.md),
+  [deep learning](docs/experiments/deep_learning.md), including an important limitation of
+  the dataset, [forecasting](docs/experiments/forecasting.md) and
+  [explainability](docs/experiments/explainability.md)
 
 The project is inspired by problem statement SIH26153. It is not affiliated with
 or endorsed by NTRO.
@@ -52,6 +53,7 @@ $py = ".\services\api\.venv\Scripts\python"
 & $py -m ml.training.train_deep ann cnn lstm_autoencoder
 & $py -m ml.evaluation.host_check
 & $py -m ml.forecasting.train
+& $py -m ml.explain.report
 ```
 
 ## Test
