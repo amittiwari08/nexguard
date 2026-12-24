@@ -11,7 +11,7 @@ Last updated: 2026-12-24
 | 2. Dataset engineering | Done for UNSW-NB15 |
 | 3. Traditional ML | Done: [results](experiments/classical_ml.md) |
 | 4. Deep learning | Done: [results](experiments/deep_learning.md) |
-| 5. Threat forecasting | Not started |
+| 5. Threat forecasting | Done: [results](experiments/forecasting.md) |
 | 6. Explainable AI | Not started |
 | 7. Model-serving API and database | Not started |
 | 8. Dashboard | Prototype only; its metrics are hardcoded samples |
@@ -53,5 +53,5 @@ Models are trained but not yet connected to the API or dashboard. Read the
 
 ## Next step
 
-Phase 5: forecast attack volume from per-minute history, compared with persistence,
-moving-average and "same time two hours ago" baselines.
+Phase 6: SHAP explanations for XGBoost predictions, then Phase 7: serve the saved models
+through the API.

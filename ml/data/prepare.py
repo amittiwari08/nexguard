@@ -44,6 +44,15 @@ def assign_split(stime: pd.Series) -> pd.Series:
     return split
 
 
+def save_minute_counts(minutes: Counter, path: Path) -> None:
+    """Save flows per minute and category, the input for forecasting.
+
+    This keeps the gap minutes, because a time series must not have holes.
+    """
+    counts = pd.Series(minutes, name="flows").rename_axis(["minute", "category"])
+    counts.unstack(fill_value=0).to_parquet(path)
+
+
 def prepare(paths: Iterable[Path], folder: Path, chunk_rows: int = 100_000) -> dict:
     """Write one Parquet file per split and return a summary of what was kept."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -51,6 +60,7 @@ def prepare(paths: Iterable[Path], folder: Path, chunk_rows: int = 100_000) -> d
     behaviour: dict[str, list[np.ndarray]] = {"train": [], "validation": [], "test": []}
     counts: dict[str, Counter] = {name: Counter() for name in behaviour}
     writers: dict[str, pq.ParquetWriter] = {}
+    minutes: Counter = Counter()
     duplicates = in_gap = 0
 
     try:
@@ -66,6 +76,9 @@ def prepare(paths: Iterable[Path], folder: Path, chunk_rows: int = 100_000) -> d
                 clean["stime"] = chunk["stime"].astype("int64")
                 # Only for grouping flows into per-host sequences; not a feature.
                 clean["source"] = chunk["srcip"]
+                minutes.update(
+                    zip(clean["stime"] // 60 * 60, clean["category"], strict=True)
+                )
                 split = assign_split(chunk["stime"])
                 in_gap += int((split == "gap").sum())
 
@@ -89,6 +102,7 @@ def prepare(paths: Iterable[Path], folder: Path, chunk_rows: int = 100_000) -> d
         for writer in writers.values():
             writer.close()
 
+    save_minute_counts(minutes, folder / "minutes.parquet")
     train_rows = np.unique(np.concatenate(behaviour["train"]))
     summary = {
         "validation_start": VALIDATION_START.isoformat(),

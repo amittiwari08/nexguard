@@ -46,6 +46,9 @@ def test_split_is_chronological_with_gaps_and_no_duplicates(make_file, tmp_path)
         "validation": 2,
         "test": 1,
     }
+    minutes = pd.read_parquet(tmp_path / "out" / "minutes.parquet")
+    assert minutes.to_numpy().sum() == 7  # duplicates out, gap rows kept
+    assert minutes["DoS"].sum() == 1
     assert frames["train"]["stime"].max() < frames["validation"]["stime"].min()
     assert frames["validation"]["stime"].max() < frames["test"]["stime"].min()
     assert summary["splits"]["validation"]["share_identical_to_a_train_row"] == 1
