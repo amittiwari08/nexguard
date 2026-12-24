@@ -1,6 +1,10 @@
 """Metrics for attack classification and attack/normal detection."""
 
+import time
+from collections.abc import Callable
+
 import numpy as np
+import pandas as pd
 from sklearn.metrics import (
     average_precision_score,
     classification_report,
@@ -8,6 +12,8 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
+
+from ml.data.schema import NORMAL
 
 
 def threshold_for_fpr(labels: np.ndarray, scores: np.ndarray, max_fpr: float) -> float:
@@ -60,3 +66,31 @@ def classification_metrics(
             ).tolist(),
         },
     }
+
+
+def evaluate_classifier(
+    predict: Callable[[pd.DataFrame], np.ndarray],
+    validation: pd.DataFrame,
+    test: pd.DataFrame,
+    classes: list[str],
+    max_fpr: float,
+) -> tuple[float, dict]:
+    """Choose the alert threshold on validation, then score both splits with it."""
+    normal = classes.index(NORMAL)
+    threshold, result = None, {}
+    for split_name, split in (("validation", validation), ("test", test)):
+        started = time.perf_counter()
+        probabilities = predict(split)
+        elapsed = time.perf_counter() - started
+        attack_score = 1 - probabilities[:, normal]
+        if threshold is None:
+            threshold = threshold_for_fpr(split["label"], attack_score, max_fpr)
+        predicted = np.asarray(classes)[probabilities.argmax(axis=1)]
+        result[split_name] = {
+            "detection": detection_metrics(split["label"], attack_score, threshold),
+            "classification": classification_metrics(
+                split["category"].to_numpy(dtype=object), predicted, classes
+            ),
+            "microseconds_per_flow": round(elapsed / len(split) * 1e6, 2),
+        }
+    return threshold, result

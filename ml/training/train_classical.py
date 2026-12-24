@@ -26,8 +26,8 @@ from ml.data.paths import data_dir
 from ml.data.prepare import processed_dir
 from ml.data.schema import NORMAL
 from ml.evaluation.metrics import (
-    classification_metrics,
     detection_metrics,
+    evaluate_classifier,
     threshold_for_fpr,
 )
 from ml.features.preprocess import (
@@ -105,23 +105,14 @@ def run_classifier(name, use_ttl, train, validation, test, classes) -> tuple:
     pipeline.fit(train[columns], codes, model__sample_weight=train["weight"])
     result = {"train_seconds": round(time.perf_counter() - started, 1)}
 
-    normal = classes.index(NORMAL)
-    threshold = None
-    for split_name, split in (("validation", validation), ("test", test)):
-        started = time.perf_counter()
-        probabilities = pipeline.predict_proba(split[columns])
-        elapsed = time.perf_counter() - started
-        attack_score = 1 - probabilities[:, normal]
-        if threshold is None:
-            threshold = threshold_for_fpr(split["label"], attack_score, MAX_FPR)
-        predicted = np.asarray(classes)[probabilities.argmax(axis=1)]
-        result[split_name] = {
-            "detection": detection_metrics(split["label"], attack_score, threshold),
-            "classification": classification_metrics(
-                split["category"].to_numpy(dtype=object), predicted, classes
-            ),
-            "microseconds_per_flow": round(elapsed / len(split) * 1e6, 2),
-        }
+    threshold, scores = evaluate_classifier(
+        lambda split: pipeline.predict_proba(split[columns]),
+        validation,
+        test,
+        classes,
+        MAX_FPR,
+    )
+    result |= scores
     result["top_features"] = top_features(pipeline)
     return pipeline, threshold, result
 

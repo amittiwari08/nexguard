@@ -41,6 +41,9 @@ Full numbers: [classical_ml.json](classical_ml.json). Reproduce with
 
 ## Limitations
 
+- **The overall false-alarm rate is flattering.** On the attacker machines' normal
+  traffic, false alarms are 23-24%, against about 0% on other machines. See the
+  [host check](deep_learning.md#main-finding-the-scores-are-flattered-by-the-lab-setup).
 - This is simulated lab traffic from two days. The attack schedule repeats, so the
   test period resembles training more than a real network's future would.
 - One seed and one parameter setting per model; there was no parameter search.

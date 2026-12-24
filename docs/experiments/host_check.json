@@ -1,0 +1,62 @@
+{
+  "ann": {
+    "recall": 0.8885,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.2317,
+    "other_hosts_false_alarm_rate": 0.0
+  },
+  "cnn": {
+    "recall": 0.8585,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.2134,
+    "other_hosts_false_alarm_rate": 0.0001
+  },
+  "isolation_forest": {
+    "recall": 0.1879,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.1222,
+    "other_hosts_false_alarm_rate": 0.0059
+  },
+  "isolation_forest_no_ttl": {
+    "recall": 0.0521,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.0518,
+    "other_hosts_false_alarm_rate": 0.0076
+  },
+  "lstm_autoencoder": {
+    "recall": 1.0,
+    "attacker_hosts_normal_windows": 696,
+    "attacker_hosts_false_alarm_rate": 1.0,
+    "other_hosts_false_alarm_rate": 0.0064
+  },
+  "lstm_autoencoder_no_ttl": {
+    "recall": 0.8753,
+    "attacker_hosts_normal_windows": 696,
+    "attacker_hosts_false_alarm_rate": 0.5287,
+    "other_hosts_false_alarm_rate": 0.008
+  },
+  "random_forest": {
+    "recall": 0.9049,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.2366,
+    "other_hosts_false_alarm_rate": 0.0
+  },
+  "random_forest_no_ttl": {
+    "recall": 0.9018,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.2379,
+    "other_hosts_false_alarm_rate": 0.0001
+  },
+  "xgboost": {
+    "recall": 0.9025,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.2286,
+    "other_hosts_false_alarm_rate": 0.0
+  },
+  "xgboost_no_ttl": {
+    "recall": 0.9051,
+    "attacker_hosts_normal_flows": 6965,
+    "attacker_hosts_false_alarm_rate": 0.2449,
+    "other_hosts_false_alarm_rate": 0.0002
+  }
+}

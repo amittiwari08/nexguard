@@ -3,10 +3,13 @@
 A network intrusion detection, anomaly detection and threat forecasting platform,
 under active development.
 
-**Current state:** the API validates and preprocesses network-flow CSV files, and
-the dashboard is a prototype that displays sample metrics. No machine learning
-models exist yet. See [development progress](docs/DEVELOPMENT_PROGRESS.md) and the
-[repository audit](docs/REPOSITORY_AUDIT.md).
+**Current state:** the machine learning pipeline downloads UNSW-NB15, splits it by time,
+and trains and compares six models. They are not connected to the API or dashboard yet;
+the dashboard still displays sample metrics. See
+[development progress](docs/DEVELOPMENT_PROGRESS.md),
+[traditional ML results](docs/experiments/classical_ml.md) and
+[deep learning results](docs/experiments/deep_learning.md), including an important
+limitation of the dataset.
 
 The project is inspired by problem statement SIH26153. It is not affiliated with
 or endorsed by NTRO.
@@ -33,9 +36,25 @@ npm ci
 npm run dev
 ```
 
+## Train the models
+
+From the repository root. The dataset (about 590 MB) is saved in `~/nexguard-data`; set
+`NEXGUARD_DATA_DIR` to change that.
+
+```powershell
+$py = ".\services\api\.venv\Scripts\python"
+& $py -m pip install -r ml/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+& $py -m ml.data.download
+& $py -m ml.data.prepare
+& $py -m ml.training.train_classical
+& $py -m ml.training.train_deep ann cnn lstm_autoencoder
+& $py -m ml.evaluation.host_check
+```
+
 ## Test
 
-From `services/api`:
+ML tests run from the repository root with
+`.\services\api\.venv\Scripts\python -m pytest`. API tests run from `services/api`:
 
 ```powershell
 .\.venv\Scripts\python -m pytest

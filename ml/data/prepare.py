@@ -64,6 +64,8 @@ def prepare(paths: Iterable[Path], folder: Path, chunk_rows: int = 100_000) -> d
 
                 clean = pd.concat([clean_features(chunk), clean_labels(chunk)], axis=1)
                 clean["stime"] = chunk["stime"].astype("int64")
+                # Only for grouping flows into per-host sequences; not a feature.
+                clean["source"] = chunk["srcip"]
                 split = assign_split(chunk["stime"])
                 in_gap += int((split == "gap").sum())
 
