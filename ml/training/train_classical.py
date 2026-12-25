@@ -41,7 +41,7 @@ REPORT = Path(__file__).parents[2] / "docs" / "experiments" / "classical_ml.json
 SEED = 42
 NORMAL_ROWS = 250_000
 MAX_FPR = 0.01
-JOBS = 6
+JOBS = 3  # Fewer threads need less memory; XGBoost results vary slightly with this.
 
 RANDOM_FOREST = {
     "n_estimators": 100,
@@ -56,6 +56,8 @@ XGBOOST = {
     "subsample": 0.8,
     "colsample_bytree": 0.8,
     "tree_method": "hist",
+    # Caps each tree's step so scores cannot run away; chosen by tune_xgboost.py.
+    "max_delta_step": 0.5,
 }
 ISOLATION_FOREST = {"n_estimators": 200, "max_samples": 4096}
 
@@ -158,6 +160,7 @@ def main() -> None:
 
     report = {
         "seed": SEED,
+        "threads": JOBS,
         "train_rows": len(train),
         "normal_rows_sampled": int((train["category"] == NORMAL).sum()),
         "max_false_positive_rate": MAX_FPR,

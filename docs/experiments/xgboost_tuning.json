@@ -1,0 +1,133 @@
+{
+  "split": "validation",
+  "seed": 42,
+  "threads": 3,
+  "base_parameters": {
+    "n_estimators": 150,
+    "max_depth": 7,
+    "learning_rate": 0.15,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist"
+  },
+  "selection_rule": "lowest mean log loss over both feature sets",
+  "candidates": {
+    "original": {},
+    "max_delta_step=1": {
+      "max_delta_step": 1
+    },
+    "max_delta_step=0.5": {
+      "max_delta_step": 0.5
+    },
+    "min_child_weight=10": {
+      "min_child_weight": 10
+    },
+    "max_delta_step=1, min_child_weight=10": {
+      "max_delta_step": 1,
+      "min_child_weight": 10
+    }
+  },
+  "results": {
+    "original": {
+      "xgboost": {
+        "log_loss": 0.1126279595391657,
+        "calibration_error": 0.007895802914453288,
+        "mean_confidence_when_wrong": 0.6094880839543498,
+        "largest_raw_score": 128.99691772460938,
+        "pr_auc": 0.976556284273318,
+        "macro_f1": 0.5873442634247789,
+        "train_seconds": 74.4
+      },
+      "xgboost_no_ttl": {
+        "log_loss": 0.11653966856646239,
+        "calibration_error": 0.008288961474117524,
+        "mean_confidence_when_wrong": 0.6207474362255571,
+        "largest_raw_score": 303.0205993652344,
+        "pr_auc": 0.9743250671685635,
+        "macro_f1": 0.5713195870146334,
+        "train_seconds": 84.7
+      }
+    },
+    "max_delta_step=1": {
+      "xgboost": {
+        "log_loss": 0.07210325421963182,
+        "calibration_error": 0.002509545143745242,
+        "mean_confidence_when_wrong": 0.49438976808582397,
+        "largest_raw_score": 12.947829246520996,
+        "pr_auc": 0.9797597804353373,
+        "macro_f1": 0.5979503125059122,
+        "train_seconds": 69.0
+      },
+      "xgboost_no_ttl": {
+        "log_loss": 0.07288182113498023,
+        "calibration_error": 0.0021092125989183304,
+        "mean_confidence_when_wrong": 0.492888742931863,
+        "largest_raw_score": 12.649824142456055,
+        "pr_auc": 0.9792436375149598,
+        "macro_f1": 0.5755408103272851,
+        "train_seconds": 81.0
+      }
+    },
+    "max_delta_step=0.5": {
+      "xgboost": {
+        "log_loss": 0.07138757974541449,
+        "calibration_error": 0.0019876710468912633,
+        "mean_confidence_when_wrong": 0.4876609617699497,
+        "largest_raw_score": 13.516672134399414,
+        "pr_auc": 0.9800156695921199,
+        "macro_f1": 0.5871163902143167,
+        "train_seconds": 98.1
+      },
+      "xgboost_no_ttl": {
+        "log_loss": 0.07218445842406267,
+        "calibration_error": 0.0012329815516148167,
+        "mean_confidence_when_wrong": 0.48392028396846193,
+        "largest_raw_score": 12.76681900024414,
+        "pr_auc": 0.9795188825779244,
+        "macro_f1": 0.5772257710128657,
+        "train_seconds": 81.3
+      }
+    },
+    "min_child_weight=10": {
+      "xgboost": {
+        "log_loss": 0.07466634129771171,
+        "calibration_error": 0.003459504278014983,
+        "mean_confidence_when_wrong": 0.5095999683615193,
+        "largest_raw_score": 17.79476547241211,
+        "pr_auc": 0.9794723005290549,
+        "macro_f1": 0.5722354095445505,
+        "train_seconds": 97.2
+      },
+      "xgboost_no_ttl": {
+        "log_loss": 0.07603574404946675,
+        "calibration_error": 0.0028743958132886435,
+        "mean_confidence_when_wrong": 0.5047912799393051,
+        "largest_raw_score": 15.56622314453125,
+        "pr_auc": 0.9782000972382041,
+        "macro_f1": 0.5722973114621993,
+        "train_seconds": 74.8
+      }
+    },
+    "max_delta_step=1, min_child_weight=10": {
+      "xgboost": {
+        "log_loss": 0.07200120581598245,
+        "calibration_error": 0.001849544709926626,
+        "mean_confidence_when_wrong": 0.48449668450205896,
+        "largest_raw_score": 12.6924467086792,
+        "pr_auc": 0.980128617906981,
+        "macro_f1": 0.5839424400459498,
+        "train_seconds": 73.7
+      },
+      "xgboost_no_ttl": {
+        "log_loss": 0.0730851464222797,
+        "calibration_error": 0.0014776005117149522,
+        "mean_confidence_when_wrong": 0.48561257130810387,
+        "largest_raw_score": 12.31078815460205,
+        "pr_auc": 0.9794508268590186,
+        "macro_f1": 0.573338341221695,
+        "train_seconds": 75.7
+      }
+    }
+  },
+  "chosen": "max_delta_step=0.5"
+}

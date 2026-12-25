@@ -29,6 +29,18 @@ true value of 1, a current prediction of 0.6 and a learning rate of 0.15, a tree
 that predicts the 0.4 error moves the prediction to `0.6 + 0.15 * 0.4 = 0.66`.
 Small steps learn slowly but overfit less.
 
+**Overconfidence.** Scores become probabilities through softmax, so a lead of 10 over one
+rival means about 99.995%. Raising the lead to 400 changes nothing useful, yet boosting can
+keep pushing: when the model is nearly certain, the step is a tiny error divided by an even
+tinier curvature, which can be huge. `max_delta_step = 0.5` caps each tree's raw step at
+0.5, so with a learning rate of 0.15 one tree moves a score by at most 0.075.
+
+**Log loss** is `-ln(probability given to the true class)`. Giving the truth 60% costs
+0.51; giving it 1% costs 4.6. Confident mistakes are therefore punished hardest.
+
+**Calibration error** compares claimed and actual certainty. If a model says 90% but is
+right only 75% of the time, the error is 15 points.
+
 ## Isolation Forest
 
 It sees no labels. Random splits isolate unusual points quickly, so a short average

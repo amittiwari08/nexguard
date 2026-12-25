@@ -49,6 +49,7 @@ $py = ".\services\api\.venv\Scripts\python"
 & $py -m pip install -r ml/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 & $py -m ml.data.download
 & $py -m ml.data.prepare
+& $py -m ml.training.tune_xgboost  # optional: repeats the settings comparison
 & $py -m ml.training.train_classical
 & $py -m ml.training.train_deep ann cnn lstm_autoencoder
 & $py -m ml.evaluation.host_check

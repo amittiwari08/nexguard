@@ -24,6 +24,8 @@ from ml.training.train_deep import in_batches
 
 REPORT = Path(__file__).parents[2] / "docs" / "experiments" / "host_check.json"
 ATTACKER_PREFIX = "175.45.176."
+# Saved next to the detectors, but these do not score flows for attacks.
+NOT_DETECTORS = {"majority_baseline", "forecasting"}
 
 
 def false_alarms_by_host(
@@ -100,7 +102,7 @@ def main() -> None:
     report = {}
     for path in sorted((data_dir() / "models").glob("*.joblib")):
         name = path.name.split(".")[0]
-        if name == "majority_baseline":
+        if name in NOT_DETECTORS:
             continue
         if name.startswith("lstm_autoencoder"):
             report[name] = check_autoencoder(path, test)

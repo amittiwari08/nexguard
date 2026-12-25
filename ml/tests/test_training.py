@@ -6,6 +6,7 @@ from ml.data.schema import NORMAL
 from ml.evaluation.metrics import (
     classification_metrics,
     detection_metrics,
+    probability_metrics,
     threshold_for_fpr,
 )
 from ml.features.preprocess import (
@@ -21,6 +22,7 @@ from ml.training.train_classical import (
     run_classifier,
     run_isolation_forest,
 )
+from ml.training.tune_xgboost import best_candidate
 
 
 def synthetic_flows(rows=600, seed=0):
@@ -68,6 +70,36 @@ def test_accuracy_hides_a_useless_model():
     result = classification_metrics(actual, predicted, ["DoS", NORMAL])
     assert result["accuracy"] == 0.95
     assert result["macro_f1"] < 0.5
+
+
+def test_probability_metrics_by_hand():
+    actual = np.array(["DoS", NORMAL, NORMAL, NORMAL], dtype=object)
+    # Always 90% sure of "normal", but right only 3 times in 4.
+    probabilities = np.array([[0.1, 0.9]] * 4)
+    result = probability_metrics(actual, probabilities, ["DoS", NORMAL])
+    assert result["calibration_error"] == pytest.approx(0.15)
+    assert result["mean_confidence_when_wrong"] == pytest.approx(0.9)
+    expected = -(np.log(0.1) + 3 * np.log(0.9)) / 4
+    assert result["log_loss"] == pytest.approx(expected)
+
+
+def test_log_loss_punishes_overconfident_mistakes():
+    actual = np.array([NORMAL, NORMAL], dtype=object)
+    modest = np.array([[0.6, 0.4], [0.1, 0.9]])
+    extreme = np.array([[1.0, 0.0], [0.0, 1.0]])
+    classes = ["DoS", NORMAL]
+    assert (
+        probability_metrics(actual, extreme, classes)["log_loss"]
+        > probability_metrics(actual, modest, classes)["log_loss"]
+    )
+
+
+def test_tuning_picks_lowest_average_log_loss():
+    results = {
+        "good_once": {"a": {"log_loss": 0.1}, "b": {"log_loss": 0.9}},
+        "good_overall": {"a": {"log_loss": 0.2}, "b": {"log_loss": 0.2}},
+    }
+    assert best_candidate(results) == "good_overall"
 
 
 def test_sample_keeps_attacks_and_restores_normal_weight(tmp_path):

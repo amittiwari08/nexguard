@@ -3,182 +3,182 @@
   "flows_per_group": 500,
   "mean_absolute_shap_by_class": {
     "Analysis": {
-      "proto": 35.869,
-      "smeansz": 13.477,
-      "sload": 7.535,
-      "state": 4.727,
-      "ct_src_dport_ltm": 3.653,
-      "ct_srv_dst": 3.257,
-      "sbytes": 2.259,
-      "ct_srv_src": 2.169
+      "dload": 1.074,
+      "smeansz": 0.659,
+      "proto": 0.496,
+      "sbytes": 0.333,
+      "state": 0.266,
+      "sloss": 0.258,
+      "res_bdy_len": 0.232,
+      "dmeansz": 0.194
     },
     "Backdoor": {
-      "proto": 21.332,
-      "smeansz": 13.943,
-      "state": 12.862,
-      "sbytes": 12.492,
-      "ct_dst_sport_ltm": 5.949,
-      "sload": 5.043,
-      "ct_src_ltm": 5.026,
-      "sjit": 3.702
+      "sloss": 1.075,
+      "proto": 0.621,
+      "dload": 0.559,
+      "dmeansz": 0.477,
+      "smeansz": 0.223,
+      "dbytes": 0.206,
+      "service": 0.185,
+      "dloss": 0.173
     },
     "DoS": {
-      "proto": 9.212,
-      "sload": 8.195,
-      "ct_dst_sport_ltm": 4.295,
-      "ct_dst_src_ltm": 3.701,
-      "smeansz": 3.275,
-      "dintpkt": 3.254,
-      "sbytes": 2.988,
-      "service": 2.029
+      "dload": 0.577,
+      "proto": 0.408,
+      "ct_srv_dst": 0.382,
+      "dmeansz": 0.319,
+      "tcprtt": 0.259,
+      "smeansz": 0.211,
+      "dbytes": 0.201,
+      "synack": 0.178
     },
     "Exploits": {
-      "synack": 2.823,
-      "proto": 2.282,
-      "sbytes": 1.713,
-      "state": 1.666,
-      "spkts": 1.462,
-      "sload": 1.298,
-      "dload": 1.241,
-      "smeansz": 1.047
+      "tcprtt": 0.779,
+      "synack": 0.585,
+      "dbytes": 0.399,
+      "smeansz": 0.327,
+      "ackdat": 0.312,
+      "ct_srv_dst": 0.297,
+      "dloss": 0.201,
+      "service": 0.173
     },
     "Fuzzers": {
-      "proto": 4.216,
-      "state": 1.797,
-      "synack": 1.486,
-      "smeansz": 1.4,
-      "dmeansz": 0.991,
-      "sintpkt": 0.975,
-      "dload": 0.969,
-      "sbytes": 0.94
+      "dload": 0.949,
+      "dmeansz": 0.342,
+      "ct_srv_dst": 0.293,
+      "service": 0.273,
+      "sbytes": 0.221,
+      "dbytes": 0.201,
+      "synack": 0.188,
+      "ct_srv_src": 0.179
     },
     "Generic": {
-      "sbytes": 97.45,
-      "ct_dst_sport_ltm": 94.019,
-      "sload": 57.033,
-      "ct_srv_src": 8.085,
-      "proto": 4.303,
-      "state": 2.744,
-      "ct_srv_dst": 2.519,
-      "ct_dst_src_ltm": 2.393
+      "sbytes": 2.014,
+      "service": 1.907,
+      "state": 0.893,
+      "smeansz": 0.722,
+      "ct_dst_src_ltm": 0.497,
+      "ct_srv_dst": 0.178,
+      "ackdat": 0.177,
+      "dintpkt": 0.167
     },
     "Normal": {
-      "dload": 2.341,
-      "ackdat": 0.575,
-      "proto": 0.437,
-      "tcprtt": 0.328,
-      "sload": 0.307,
-      "sintpkt": 0.3,
-      "synack": 0.288,
-      "smeansz": 0.249
+      "dload": 1.977,
+      "ackdat": 0.838,
+      "synack": 0.576,
+      "sbytes": 0.386,
+      "ct_srv_dst": 0.323,
+      "state": 0.31,
+      "tcprtt": 0.31,
+      "dmeansz": 0.263
     },
     "Reconnaissance": {
-      "dmeansz": 4.559,
-      "state": 4.167,
-      "proto": 3.837,
-      "sload": 2.884,
-      "smeansz": 2.685,
-      "ct_srv_dst": 1.926,
-      "ct_srv_src": 1.698,
-      "sbytes": 1.488
+      "smeansz": 2.3,
+      "dmeansz": 1.329,
+      "sbytes": 0.664,
+      "proto": 0.419,
+      "ct_srv_dst": 0.365,
+      "sjit": 0.292,
+      "ct_dst_src_ltm": 0.188,
+      "dload": 0.18
     },
     "Shellcode": {
-      "dmeansz": 3.848,
-      "smeansz": 1.898,
-      "ct_srv_dst": 1.663,
-      "sbytes": 1.61,
-      "sload": 1.261,
-      "service": 0.724,
-      "ackdat": 0.248,
-      "ct_src_dport_ltm": 0.245
+      "dmeansz": 1.361,
+      "sbytes": 0.758,
+      "smeansz": 0.702,
+      "ct_src_dport_ltm": 0.51,
+      "ct_dst_src_ltm": 0.384,
+      "ct_srv_dst": 0.331,
+      "dload": 0.255,
+      "sjit": 0.245
     },
     "Worms": {
-      "ackdat": 2.225,
-      "sbytes": 1.91,
-      "smeansz": 1.594,
-      "service": 1.179,
-      "dmeansz": 0.783,
-      "dbytes": 0.636,
-      "sloss": 0.393,
-      "sload": 0.338
+      "smeansz": 1.747,
+      "sbytes": 1.474,
+      "service": 1.01,
+      "synack": 0.516,
+      "ackdat": 0.455,
+      "sloss": 0.387,
+      "sload": 0.358,
+      "ct_dst_src_ltm": 0.234
     }
   },
   "normal_score_gap_attacker_minus_other_hosts": {
-    "dload": -1.898,
-    "ackdat": -1.501,
-    "dur": 1.179,
-    "state": 1.068,
-    "tcprtt": -0.69,
-    "swin": 0.544,
-    "sintpkt": 0.474,
-    "synack": -0.309
+    "dload": -2.449,
+    "ackdat": -1.126,
+    "synack": -0.62,
+    "tcprtt": -0.598,
+    "sbytes": -0.314,
+    "dpkts": -0.227,
+    "sload": -0.17,
+    "service": -0.135
   },
   "examples": [
     {
       "actual_class": "Generic",
       "predicted_class": "Generic",
-      "probability": 1.0,
-      "base_score": 0.05005985498428345,
-      "raw_score": 478.96990966796875,
+      "probability": 0.9998384714126587,
+      "base_score": 1.0747097730636597,
+      "raw_score": 8.230077743530273,
       "contributions": [
         {
           "feature": "sbytes",
           "value": 114.0,
-          "shap": 172.7941436767578
+          "shap": 2.5587189197540283
         },
         {
-          "feature": "ct_dst_sport_ltm",
+          "feature": "service",
+          "value": "dns",
+          "shap": 2.2826266288757324
+        },
+        {
+          "feature": "state",
+          "value": "int",
+          "shap": 1.0105477571487427
+        },
+        {
+          "feature": "smeansz",
+          "value": 57.0,
+          "shap": 0.8312026858329773
+        },
+        {
+          "feature": "ct_dst_src_ltm",
           "value": 16.0,
-          "shap": 163.73338317871094
-        },
-        {
-          "feature": "sload",
-          "value": 152000000.0,
-          "shap": 103.67791748046875
-        },
-        {
-          "feature": "ct_srv_src",
-          "value": 16.0,
-          "shap": 24.115718841552734
-        },
-        {
-          "feature": "ct_srv_dst",
-          "value": 16.0,
-          "shap": 3.9864180088043213
+          "shap": 0.29477858543395996
         }
       ]
     },
     {
       "actual_class": "Fuzzers",
       "predicted_class": "Fuzzers",
-      "probability": 0.9740871787071228,
-      "base_score": 0.6226867437362671,
-      "raw_score": 7.972512722015381,
+      "probability": 0.977408230304718,
+      "base_score": 0.6336862444877625,
+      "raw_score": 6.225093364715576,
       "contributions": [
-        {
-          "feature": "synack",
-          "value": 0.08281199634075165,
-          "shap": 4.093937397003174
-        },
-        {
-          "feature": "state",
-          "value": "fin",
-          "shap": -2.436140298843384
-        },
         {
           "feature": "dmeansz",
           "value": 95.0,
-          "shap": 1.5357632637023926
+          "shap": 1.5486942529678345
+        },
+        {
+          "feature": "dload",
+          "value": 5416.69482421875,
+          "shap": 0.8106508255004883
         },
         {
           "feature": "dbytes",
           "value": 756.0,
-          "shap": 0.907039225101471
+          "shap": 0.6404648423194885
         },
         {
-          "feature": "smeansz",
-          "value": 89.0,
-          "shap": 0.8428965210914612
+          "feature": "sloss",
+          "value": 3.0,
+          "shap": 0.35076385736465454
+        },
+        {
+          "feature": "synack",
+          "value": 0.08281199634075165,
+          "shap": 0.31775549054145813
         }
       ]
     }

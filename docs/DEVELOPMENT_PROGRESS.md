@@ -1,6 +1,6 @@
 # Development progress
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Status
 
@@ -42,6 +42,8 @@ Models are trained but not yet connected to the API or dashboard. Read the
 | Zenodo mirror | The official site returned HTTP 503. Attack counts match the figures recalled from the UNSW paper; still to be checked against the official page |
 | Validation and test each cover at least two hours | The lab's attack schedule repeats every two hours |
 | Raw data and models stay outside the repository | They are large, and the repository folder is synced by OneDrive |
+| XGBoost uses `max_delta_step=0.5` | Lowest validation log loss of five settings; raw scores had reached the hundreds |
+| Training uses three CPU threads | Six ran out of memory on the 8 GB laptop when other programs were busy |
 
 ## Known gaps
 
@@ -55,8 +57,7 @@ Models are trained but not yet connected to the API or dashboard. Read the
 
 In order, one commit each:
 
-1. Fix XGBoost's overconfidence (for example with `max_delta_step`), choosing the setting
-   on validation data. Retrain, then refresh the host check, SHAP report and documents.
+1. Done: XGBoost's overconfidence, fixed with `max_delta_step` chosen on validation data.
 2. API: load the saved models; add model information and comparison endpoints.
 3. API: flow prediction, batch prediction and SHAP explanation endpoints.
 4. API: anomaly and forecast endpoints, plus stored detection history in a database.

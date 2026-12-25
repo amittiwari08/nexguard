@@ -15,7 +15,7 @@ false-alarm rates on normal test traffic:
 | Model | Recall | False alarms, attacker machines | False alarms, other machines |
 | --- | --- | --- | --- |
 | Random Forest | 90.5% | 23.7% | 0.0% |
-| XGBoost | 90.3% | 22.9% | 0.0% |
+| XGBoost | 90.5% | 23.1% | 0.0% |
 | ANN | 88.9% | 23.2% | 0.0% |
 | 1D CNN | 85.9% | 21.3% | 0.0% |
 | LSTM Autoencoder (windows) | 100.0% | 100.0% | 0.6% |
@@ -35,7 +35,7 @@ false-alarm rates on normal test traffic:
 | --- | --- | --- | --- | --- | --- | --- |
 | ANN | 90.3% | 88.9% | 0.974 | 0.421 | 16,586 | 30 s |
 | 1D CNN | 90.7% | 85.9% | 0.969 | 0.390 | 31,018 | 82 s |
-| XGBoost, for comparison | 90.6% | 90.3% | 0.976 | 0.581 | - | 52 s |
+| XGBoost, for comparison | 90.5% | 90.5% | 0.979 | 0.594 | - | 86 s |
 
 - Trees beat both networks here, most clearly on rare attack types. Neither network
   ever identifies Worms correctly.

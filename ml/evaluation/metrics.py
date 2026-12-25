@@ -68,6 +68,34 @@ def classification_metrics(
     }
 
 
+def probability_metrics(
+    actual: np.ndarray, probabilities: np.ndarray, classes: list[str], bins: int = 10
+) -> dict[str, float]:
+    """Measure whether probabilities can be believed; lower is better for each.
+
+    Log loss punishes confident mistakes. Calibration error is the average gap
+    between the model's confidence and how often it is right at that confidence.
+    """
+    # Clip so that one completely certain mistake cannot make the loss infinite.
+    clipped = np.clip(probabilities.astype("float64"), 1e-15, 1)
+    positions = pd.Index(classes).get_indexer(actual)
+    of_actual = clipped[np.arange(len(actual)), positions]
+
+    confidence = probabilities.max(axis=1).astype("float64")
+    correct = probabilities.argmax(axis=1) == positions
+    bin_of = np.minimum((confidence * bins).astype(int), bins - 1)
+    # Per bin: |sum of confidence - number correct|, then averaged over all rows.
+    gaps = np.bincount(bin_of, confidence - correct, minlength=bins)
+    wrong = ~correct
+    return {
+        "log_loss": float(-np.log(of_actual).mean()),
+        "calibration_error": float(np.abs(gaps).sum() / len(actual)),
+        "mean_confidence_when_wrong": (
+            float(confidence[wrong].mean()) if wrong.any() else 0.0
+        ),
+    }
+
+
 def evaluate_classifier(
     predict: Callable[[pd.DataFrame], np.ndarray],
     validation: pd.DataFrame,
@@ -90,6 +118,9 @@ def evaluate_classifier(
             "detection": detection_metrics(split["label"], attack_score, threshold),
             "classification": classification_metrics(
                 split["category"].to_numpy(dtype=object), predicted, classes
+            ),
+            "probabilities": probability_metrics(
+                split["category"].to_numpy(dtype=object), probabilities, classes
             ),
             "microseconds_per_flow": round(elapsed / len(split) * 1e6, 2),
         }
