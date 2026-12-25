@@ -5,8 +5,8 @@ under active development.
 
 **Current state:** the machine learning pipeline downloads UNSW-NB15, splits it by time,
 trains and compares six detection models, explains predictions with SHAP and forecasts
-attack volume. None of this is connected to the API or dashboard yet; the dashboard still
-displays sample metrics.
+attack volume. The API reports on these models and compares them, but does not make
+predictions yet. The dashboard still displays sample metrics.
 
 - [Development progress](docs/DEVELOPMENT_PROGRESS.md)
 - Results: [traditional ML](docs/experiments/classical_ml.md),
@@ -30,7 +30,19 @@ py -3.11 -m venv .venv
 ```
 
 API documentation is served at http://127.0.0.1:8000/docs. Settings are optional;
-see `services/api/.env.example`.
+see `services/api/.env.example`. Main endpoints:
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/v1/health` | Is the API running? |
+| `GET /api/v1/models` | Every detection model, and which ones are loaded |
+| `GET /api/v1/models/comparison` | Test scores side by side, with forecasting models |
+| `GET /api/v1/models/{name}` | One model's scores for every attack type |
+| `POST /api/v1/ingest/csv`, `POST /api/v1/process/csv` | Validate or summarise a CSV |
+
+Scores come from the reports in `docs/experiments`. Trained models are optional: without
+them the API still runs and shows them as not loaded. Model files are pickles, which can
+run code when opened, so only use files you trained yourself.
 
 Dashboard, from `apps/web`:
 

@@ -13,13 +13,13 @@ Last updated: 2026-12-25
 | 4. Deep learning | Done: [results](experiments/deep_learning.md) |
 | 5. Threat forecasting | Done: [results](experiments/forecasting.md) |
 | 6. Explainable AI | Done for XGBoost: [results](experiments/explainability.md) |
-| 7. Model-serving API and database | Not started |
+| 7. Model-serving API and database | In progress: model information and comparison done |
 | 8. Dashboard | Prototype only; its metrics are hardcoded samples |
 | 9. Integration testing | Not started |
 | 10. Docker | Not started |
 | 11. Final documentation | Not started |
 
-Models are trained but not yet connected to the API or dashboard. Read the
+The API loads models but does not predict yet, and the dashboard does not use them. Read the
 [host check](experiments/deep_learning.md) before quoting any score.
 
 ## Milestone 1: API foundation
@@ -44,6 +44,8 @@ Models are trained but not yet connected to the API or dashboard. Read the
 | Raw data and models stay outside the repository | They are large, and the repository folder is synced by OneDrive |
 | XGBoost uses `max_delta_step=0.5` | Lowest validation log loss of five settings; raw scores had reached the hundreds |
 | Training uses three CPU threads | Six ran out of memory on the 8 GB laptop when other programs were busy |
+| API serves XGBoost without TTL | Same recall as with TTL, without the lab shortcut, and it is the model SHAP explains |
+| API loads two models at startup | Requests stay fast, and unused models take no memory |
 
 ## Known gaps
 
@@ -58,7 +60,7 @@ Models are trained but not yet connected to the API or dashboard. Read the
 In order, one commit each:
 
 1. Done: XGBoost's overconfidence, fixed with `max_delta_step` chosen on validation data.
-2. API: load the saved models; add model information and comparison endpoints.
+2. Done: the API loads the saved models and has model information and comparison endpoints.
 3. API: flow prediction, batch prediction and SHAP explanation endpoints.
 4. API: anomaly and forecast endpoints, plus stored detection history in a database.
 5. Dashboard: separate pages, with sample metrics replaced by API data.
