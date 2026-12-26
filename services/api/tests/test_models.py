@@ -41,13 +41,13 @@ def test_api_works_without_trained_models(client):
 
 
 def test_served_model_is_loaded(tmp_path):
-    threshold = reported("xgboost_no_ttl")["test"]["detection"]["threshold"]
-    save_model(tmp_path, "xgboost_no_ttl", threshold)
+    threshold = reported("random_forest_no_ttl")["test"]["detection"]["threshold"]
+    save_model(tmp_path, "random_forest_no_ttl", threshold)
     save_model(tmp_path, "random_forest", 0.5)
-    with client_for(tmp_path) as client:
+    with client_for(tmp_path, detector_model="random_forest_no_ttl") as client:
         models = {model["name"]: model for model in client.get(MODELS).json()}
-        detail = client.get(f"{MODELS}/xgboost_no_ttl").json()
-    served = models["xgboost_no_ttl"]
+        detail = client.get(f"{MODELS}/random_forest_no_ttl").json()
+    served = models["random_forest_no_ttl"]
     assert (served["loaded"], served["role"]) == (True, "detector")
     assert served["matches_report"] is True
     # Available on disk, but not configured to be served, so not in memory.
@@ -57,9 +57,12 @@ def test_served_model_is_loaded(tmp_path):
 
 
 def test_model_from_another_training_run_is_flagged(tmp_path):
-    save_model(tmp_path, "xgboost_no_ttl", 0.123)
-    with client_for(tmp_path) as client:
-        assert client.get(f"{MODELS}/xgboost_no_ttl").json()["matches_report"] is False
+    save_model(tmp_path, "random_forest_no_ttl", 0.123)
+    with client_for(tmp_path, detector_model="random_forest_no_ttl") as client:
+        assert (
+            client.get(f"{MODELS}/random_forest_no_ttl").json()["matches_report"]
+            is False
+        )
 
 
 def test_comparison_repeats_the_recorded_test_scores(client):

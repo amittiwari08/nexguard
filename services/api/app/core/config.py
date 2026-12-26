@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "NexGuard API"
-    app_version: str = "0.4.0"
+    app_version: str = "0.5.0"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     # In the environment this is a JSON list: ["http://localhost:3000"]
     cors_origins: list[str] = [

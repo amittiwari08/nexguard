@@ -1,6 +1,6 @@
 # Development progress
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## Status
 
@@ -13,13 +13,13 @@ Last updated: 2026-12-25
 | 4. Deep learning | Done: [results](experiments/deep_learning.md) |
 | 5. Threat forecasting | Done: [results](experiments/forecasting.md) |
 | 6. Explainable AI | Done for XGBoost: [results](experiments/explainability.md) |
-| 7. Model-serving API and database | In progress: model information and comparison done |
+| 7. Model-serving API and database | In progress: model information, predictions and explanations done |
 | 8. Dashboard | Prototype only; its metrics are hardcoded samples |
 | 9. Integration testing | Not started |
 | 10. Docker | Not started |
 | 11. Final documentation | Not started |
 
-The API loads models but does not predict yet, and the dashboard does not use them. Read the
+The API makes predictions, but the dashboard does not use them yet. Read the
 [host check](experiments/deep_learning.md) before quoting any score.
 
 ## Milestone 1: API foundation
@@ -46,6 +46,8 @@ The API loads models but does not predict yet, and the dashboard does not use th
 | Training uses three CPU threads | Six ran out of memory on the 8 GB laptop when other programs were busy |
 | API serves XGBoost without TTL | Same recall as with TTL, without the lab shortcut, and it is the model SHAP explains |
 | API loads two models at startup | Requests stay fast, and unused models take no memory |
+| API reuses the `ml` package for cleaning and SHAP | One shared code path, so live flows are treated exactly as in training |
+| Explanations follow the alert, not the most likely class | The two can disagree near the threshold, which would explain the wrong verdict |
 
 ## Known gaps
 
@@ -61,7 +63,7 @@ In order, one commit each:
 
 1. Done: XGBoost's overconfidence, fixed with `max_delta_step` chosen on validation data.
 2. Done: the API loads the saved models and has model information and comparison endpoints.
-3. API: flow prediction, batch prediction and SHAP explanation endpoints.
+3. Done: flow prediction, batch prediction and SHAP explanation endpoints.
 4. API: anomaly and forecast endpoints, plus stored detection history in a database.
 5. Dashboard: separate pages, with sample metrics replaced by API data.
 6. Docker Compose for the web app, API and PostgreSQL, plus continuous integration.

@@ -45,3 +45,11 @@ def test_explanation_names_the_feature_that_matters(explainer):
     assert explanation["predicted_class"] != NORMAL
     assert len(explanation["contributions"]) == 3
     assert "dur" in [c["feature"] for c in explanation["contributions"]]
+
+
+def test_a_chosen_class_can_be_explained(explainer):
+    flows = synthetic_flows(5, seed=4)
+    explanation = explainer.explain(flows.head(1), targets=["DoS"])[0]
+    probabilities = explainer.contributions(flows.head(1)).probabilities
+    assert explanation["predicted_class"] == "DoS"
+    assert explanation["probability"] == pytest.approx(float(probabilities[0, 0]))

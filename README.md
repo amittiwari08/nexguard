@@ -5,8 +5,8 @@ under active development.
 
 **Current state:** the machine learning pipeline downloads UNSW-NB15, splits it by time,
 trains and compares six detection models, explains predictions with SHAP and forecasts
-attack volume. The API reports on these models and compares them, but does not make
-predictions yet. The dashboard still displays sample metrics.
+attack volume. The API compares these models, detects attacks in UNSW-NB15-style
+flows and explains each verdict. The dashboard still displays sample metrics.
 
 - [Development progress](docs/DEVELOPMENT_PROGRESS.md)
 - Results: [traditional ML](docs/experiments/classical_ml.md),
@@ -38,7 +38,13 @@ see `services/api/.env.example`. Main endpoints:
 | `GET /api/v1/models` | Every detection model, and which ones are loaded |
 | `GET /api/v1/models/comparison` | Test scores side by side, with forecasting models |
 | `GET /api/v1/models/{name}` | One model's scores for every attack type |
+| `POST /api/v1/predict` | Is this flow an attack, and which type? |
+| `POST /api/v1/predict/batch` | The same for up to 1,000 flows |
+| `POST /api/v1/explain` | The verdict, plus the features that drove it (SHAP) |
 | `POST /api/v1/ingest/csv`, `POST /api/v1/process/csv` | Validate or summarise a CSV |
+
+Predictions need the 39 flow features of UNSW-NB15, not the simpler 9-column CSVs. The
+API documentation has a ready-made example flow to try.
 
 Scores come from the reports in `docs/experiments`. Trained models are optional: without
 them the API still runs and shows them as not loaded. Model files are pickles, which can

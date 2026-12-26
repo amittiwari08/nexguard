@@ -58,11 +58,21 @@ class FlowExplainer:
             features=self.features,
         )
 
-    def explain(self, flows: pd.DataFrame, top: int = 5) -> list[dict]:
-        """Describe each prediction by its most influential features."""
+    def explain(
+        self, flows: pd.DataFrame, top: int = 5, targets: list[str] | None = None
+    ) -> list[dict]:
+        """Describe each prediction by its most influential features.
+
+        Explains the most probable class of each flow, unless targets names others.
+        """
         result = self.contributions(flows)
+        chosen_classes = (
+            result.probabilities.argmax(axis=1)
+            if targets is None
+            else [self.classes.index(target) for target in targets]
+        )
         explanations = []
-        for row, chosen in enumerate(result.probabilities.argmax(axis=1)):
+        for row, chosen in enumerate(chosen_classes):
             values = result.values[row, chosen]
             strongest = np.argsort(-np.abs(values))[:top]
             explanations.append(

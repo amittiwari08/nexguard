@@ -6,9 +6,10 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import health, ingestion, models
+from app.api import health, ingestion, models, predictions
 from app.core.config import Settings, get_settings
 from app.core.logging import configure_logging
+from app.services.detector import Detector
 from app.services.model_store import ReportMissingError, load_store
 
 
@@ -24,6 +25,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         # Loading once at startup keeps every request fast.
         app.state.model_store = load_store(settings)
+        name = settings.detector_model
+        saved = app.state.model_store.loaded.get(name)
+        app.state.detector = Detector(name, saved) if saved else None
         yield
 
     app = FastAPI(
@@ -42,6 +46,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(ingestion.router)
     app.include_router(models.router)
+    app.include_router(predictions.router)
     app.add_exception_handler(ReportMissingError, report_missing)
     return app
 
