@@ -1,9 +1,13 @@
 import numpy as np
 import pandas as pd
+import pytest
+import torch
 
 from ml.data.schema import NORMAL
 from ml.forecasting import train
+from ml.forecasting.inference import VolumeForecaster
 from ml.forecasting.series import (
+    HISTORY,
     find_period,
     future_attacks,
     history_features,
@@ -69,4 +73,27 @@ def test_schedule_helps_when_the_data_repeats(monkeypatch):
     assert (
         results["seasonal_repeat"]["test"]["mae"]
         < results["persistence"]["test"]["mae"]
+    )
+
+
+def test_numpy_forecast_equals_pytorch():
+    torch.manual_seed(3)
+    counts = synthetic_counts(minutes=HISTORY + 5)
+    logged = np.log1p(counts.to_numpy(dtype="float32"))
+    mean, std = logged.mean(axis=0), logged.std(axis=0)
+    model = train.VolumeLSTM(inputs=2)
+    saved = {
+        "state": {name: w.numpy() for name, w in model.state_dict().items()},
+        "columns": list(counts.columns),
+        "mean": mean,
+        "std": std,
+        "centre": 5.0,
+    }
+    window = torch.from_numpy(((logged - mean) / std)[-HISTORY:]).unsqueeze(0)
+    with torch.inference_mode():
+        expected = float(np.expm1(model(window).item() + 5.0))
+    # Column order in the request must not matter.
+    shuffled = counts[counts.columns[::-1]]
+    assert VolumeForecaster(saved).forecast(shuffled) == pytest.approx(
+        expected, rel=1e-4
     )

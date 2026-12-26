@@ -5,8 +5,9 @@ under active development.
 
 **Current state:** the machine learning pipeline downloads UNSW-NB15, splits it by time,
 trains and compares six detection models, explains predictions with SHAP and forecasts
-attack volume. The API compares these models, detects attacks in UNSW-NB15-style
-flows and explains each verdict. The dashboard still displays sample metrics.
+attack volume. The API compares these models, detects attacks and unusual
+traffic in UNSW-NB15-style flows, explains and stores its verdicts, and forecasts attack
+volume. The dashboard still displays sample metrics.
 
 - [Development progress](docs/DEVELOPMENT_PROGRESS.md)
 - Results: [traditional ML](docs/experiments/classical_ml.md),
@@ -41,10 +42,19 @@ see `services/api/.env.example`. Main endpoints:
 | `POST /api/v1/predict` | Is this flow an attack, and which type? |
 | `POST /api/v1/predict/batch` | The same for up to 1,000 flows |
 | `POST /api/v1/explain` | The verdict, plus the features that drove it (SHAP) |
+| `POST /api/v1/anomalies` | Which flows look unusual, without using attack labels? |
+| `POST /api/v1/forecast` | How many attacks are likely in the next 5 minutes? |
+| `GET /api/v1/detections` | Stored verdicts, newest first, with filters |
+| `GET /api/v1/detections/summary` | Stored totals and attack types |
 | `POST /api/v1/ingest/csv`, `POST /api/v1/process/csv` | Validate or summarise a CSV |
 
 Predictions need the 39 flow features of UNSW-NB15, not the simpler 9-column CSVs. The
 API documentation has a ready-made example flow to try.
+
+`/predict` and `/predict/batch` store each verdict with a few flow details, but no IP
+addresses. Send `origin=replay` for recorded dataset traffic, so it is never mistaken for
+live traffic. History is kept in a SQLite file in the data folder. The API has no login
+yet, so keep it on your own computer.
 
 Scores come from the reports in `docs/experiments`. Trained models are optional: without
 them the API still runs and shows them as not loaded. Model files are pickles, which can

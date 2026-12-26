@@ -13,7 +13,7 @@ Last updated: 2026-12-26
 | 4. Deep learning | Done: [results](experiments/deep_learning.md) |
 | 5. Threat forecasting | Done: [results](experiments/forecasting.md) |
 | 6. Explainable AI | Done for XGBoost: [results](experiments/explainability.md) |
-| 7. Model-serving API and database | In progress: model information, predictions and explanations done |
+| 7. Model-serving API and database | Done with SQLite; PostgreSQL follows with Docker |
 | 8. Dashboard | Prototype only; its metrics are hardcoded samples |
 | 9. Integration testing | Not started |
 | 10. Docker | Not started |
@@ -48,6 +48,9 @@ The API makes predictions, but the dashboard does not use them yet. Read the
 | API loads two models at startup | Requests stay fast, and unused models take no memory |
 | API reuses the `ml` package for cleaning and SHAP | One shared code path, so live flows are treated exactly as in training |
 | Explanations follow the alert, not the most likely class | The two can disagree near the threshold, which would explain the wrong verdict |
+| The API runs the forecasting LSTM in NumPy | Loading PyTorch for one tiny model would waste memory; a test proves both give the same answer |
+| SQLite by default, through SQLAlchemy | Needs no setup, and `NEXGUARD_DATABASE_URL` can later name PostgreSQL |
+| A verdict is returned even if storing it fails | An alert matters more than its record; the `stored` field tells the truth |
 
 ## Known gaps
 
@@ -56,6 +59,9 @@ The API makes predictions, but the dashboard does not use them yet. Read the
 - The upload endpoint neither removes nor reports duplicate flows; the ML pipeline does.
 - Uploaded CSVs have 9 columns, while the models need UNSW-NB15's flow features.
 - The dashboard calls `/ingest/csv` only, never `/process/csv`.
+- The API has no login or rate limit, so it must not be exposed to a network.
+- Detection history grows without limit; there is no clean-up rule or schema migration yet.
+- Forecasts need per-minute counts from the caller; they are not yet built from history.
 
 ## Next milestones
 
@@ -64,6 +70,6 @@ In order, one commit each:
 1. Done: XGBoost's overconfidence, fixed with `max_delta_step` chosen on validation data.
 2. Done: the API loads the saved models and has model information and comparison endpoints.
 3. Done: flow prediction, batch prediction and SHAP explanation endpoints.
-4. API: anomaly and forecast endpoints, plus stored detection history in a database.
+4. Done: anomaly and forecast endpoints, plus stored detection history in a database.
 5. Dashboard: separate pages, with sample metrics replaced by API data.
 6. Docker Compose for the web app, API and PostgreSQL, plus continuous integration.

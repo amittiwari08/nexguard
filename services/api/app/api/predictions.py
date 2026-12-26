@@ -5,6 +5,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
+from app.api.history import HistoryDep
+from app.schemas.history import Origin
 from app.schemas.predictions import (
     BatchRequest,
     BatchResponse,
@@ -15,6 +17,7 @@ from app.schemas.predictions import (
 from app.services.detector import (
     Detector,
     ExplanationUnavailableError,
+    FlowModel,
     MissingFeaturesError,
 )
 
@@ -36,7 +39,7 @@ def get_detector(request: Request) -> Detector:
 DetectorDep = Annotated[Detector, Depends(get_detector)]
 
 
-def prepare(detector: Detector, flows: list):
+def prepare(detector: FlowModel, flows: list):
     try:
         return detector.prepare(flows)
     except MissingFeaturesError as error:
@@ -46,17 +49,32 @@ def prepare(detector: Detector, flows: list):
 # These are plain functions, so FastAPI runs them in worker threads and the
 # prediction does not block other requests.
 @router.post("/predict")
-def predict(flow: FlowFeatures, detector: DetectorDep) -> PredictionResponse:
-    """Decide whether one flow is an attack, and which type."""
+def predict(
+    flow: FlowFeatures,
+    detector: DetectorDep,
+    history: HistoryDep,
+    origin: Origin = "manual",
+) -> PredictionResponse:
+    """Decide whether one flow is an attack, and which type. The verdict is stored."""
     verdict = detector.predict(prepare(detector, [flow]))[0]
     return PredictionResponse(
-        **verdict.model_dump(), detector=detector.name, threshold=detector.threshold
+        **verdict.model_dump(),
+        detector=detector.name,
+        threshold=detector.threshold,
+        stored=history.record(
+            [flow], [verdict], detector.name, detector.threshold, origin
+        ),
     )
 
 
 @router.post("/predict/batch")
-def predict_batch(request: BatchRequest, detector: DetectorDep) -> BatchResponse:
-    """Judge up to 1,000 flows at once, in the order they were sent."""
+def predict_batch(
+    request: BatchRequest,
+    detector: DetectorDep,
+    history: HistoryDep,
+    origin: Origin = "manual",
+) -> BatchResponse:
+    """Judge and store up to 1,000 flows, in the order they were sent."""
     predictions = detector.predict(prepare(detector, request.flows))
     types = Counter(p.attack_type for p in predictions if p.is_attack)
     return BatchResponse(
@@ -65,6 +83,9 @@ def predict_batch(request: BatchRequest, detector: DetectorDep) -> BatchResponse
         flows=len(predictions),
         attacks=types.total(),
         attacks_by_type=dict(types.most_common()),
+        stored=history.record(
+            request.flows, predictions, detector.name, detector.threshold, origin
+        ),
         predictions=predictions,
     )
 
@@ -75,7 +96,7 @@ def explain(
     detector: DetectorDep,
     top: Annotated[int, Query(ge=1, le=39)] = 5,
 ) -> ExplanationResponse:
-    """Predict one flow and show which features drove the verdict (SHAP)."""
+    """Predict one flow and show what drove the verdict (SHAP). Nothing is stored."""
     frame = prepare(detector, [flow])
     verdict = detector.predict(frame)[0]
     try:
@@ -88,6 +109,7 @@ def explain(
             **verdict.model_dump(),
             detector=detector.name,
             threshold=detector.threshold,
+            stored=False,
         ),
         explained_class=reasons["predicted_class"],
         base_score=reasons["base_score"],

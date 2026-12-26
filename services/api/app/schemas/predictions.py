@@ -91,6 +91,8 @@ class Prediction(BaseModel):
 class PredictionResponse(Prediction):
     detector: str
     threshold: float
+    # Whether the verdict was saved in the detection history.
+    stored: bool
 
 
 class BatchResponse(BaseModel):
@@ -99,6 +101,7 @@ class BatchResponse(BaseModel):
     flows: int
     attacks: int
     attacks_by_type: dict[str, int]
+    stored: bool
     predictions: list[Prediction]
 
 

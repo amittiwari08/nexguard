@@ -18,14 +18,14 @@ class ExplanationUnavailableError(RuntimeError):
     """The configured detector has no exact SHAP explainer."""
 
 
-class Detector:
+class FlowModel:
+    """What every model that judges single flows has in common."""
+
     def __init__(self, name: str, saved: dict):
         self.name = name
         self.pipeline = saved["pipeline"]
-        self.classes: list[str] = saved["classes"]
         self.threshold: float = saved["threshold"]
         self.features: list[str] = saved["features"]
-        self.explainer = FlowExplainer(saved) if name.startswith("xgboost") else None
 
     def prepare(self, flows: list[BaseModel]) -> pd.DataFrame:
         """Clean flows with the same code that prepared the training data."""
@@ -34,9 +34,16 @@ class Detector:
         missing = [name for name in self.features if frame[name].isna().any()]
         if missing:
             raise MissingFeaturesError(
-                f"Detector '{self.name}' also needs: {', '.join(missing)}."
+                f"Model '{self.name}' also needs: {', '.join(missing)}."
             )
         return clean_features(frame)[self.features]
+
+
+class Detector(FlowModel):
+    def __init__(self, name: str, saved: dict):
+        super().__init__(name, saved)
+        self.classes: list[str] = saved["classes"]
+        self.explainer = FlowExplainer(saved) if name.startswith("xgboost") else None
 
     def predict(self, frame: pd.DataFrame) -> list[Prediction]:
         probabilities = self.pipeline.predict_proba(frame)

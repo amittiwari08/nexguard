@@ -122,7 +122,8 @@ def lstm_forecast(counts, target, masks, usable, seed) -> tuple[pd.Series, dict,
     with torch.inference_mode():
         values = np.expm1((model(x) + centre).numpy())
     saved = {
-        "state": model.state_dict(),
+        # NumPy arrays, so that the API can load them without PyTorch.
+        "state": {name: w.numpy() for name, w in model.state_dict().items()},
         "columns": list(counts.columns),
         "mean": mean,
         "std": std,

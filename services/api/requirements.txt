@@ -4,6 +4,7 @@ python-multipart==0.0.34
 pydantic-settings==2.16.4
 pandas==3.1.2
 numpy==2.4.6
+sqlalchemy==2.1.10
 # Same versions as ml/requirements.txt: saved models may not load in others.
 joblib==1.6.0
 scikit-learn==1.9.1
