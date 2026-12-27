@@ -71,7 +71,13 @@ CATALOG = {
         "windows",
     ),
 }
-REPORTS = ("classical_ml", "deep_learning", "host_check", "forecasting")
+REPORTS = (
+    "classical_ml",
+    "deep_learning",
+    "host_check",
+    "forecasting",
+    "explainability",
+)
 
 
 class ReportMissingError(RuntimeError):
@@ -132,6 +138,10 @@ def load_store(settings: Settings) -> ModelStore:
             store.reports[name] = json.loads(path.read_text(encoding="utf-8"))
         else:
             logger.warning("Evaluation report not found: %s.json", name)
+
+    dataset = settings.reports_dir.parent / "data" / "unsw_nb15_splits.json"
+    if dataset.is_file():
+        store.reports["dataset"] = json.loads(dataset.read_text(encoding="utf-8"))
 
     for name, role in store.roles.items():
         if not store.file_available(name):

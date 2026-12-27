@@ -9,9 +9,11 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.schemas.models import (
     ClassScores,
+    DatasetSummary,
     DetectorRow,
     ForecastComparison,
     ForecasterRow,
+    GlobalExplanation,
     HostCheck,
     ModelComparison,
     ModelDetail,
@@ -21,6 +23,7 @@ from app.schemas.models import (
 from app.services.model_store import CATALOG, ModelStore
 
 router = APIRouter(prefix="/api/v1/models", tags=["models"])
+reports_router = APIRouter(prefix="/api/v1", tags=["reports"])
 
 NOTES = [
     "Every attack in this dataset comes from four machines. Compare false alarms on "
@@ -161,3 +164,15 @@ def model_detail(name: str, store: StoreDep) -> ModelDetail:
         validation=split_scores(result["validation"]),
         test=split_scores(result["test"]),
     )
+
+
+@reports_router.get("/dataset")
+def dataset_summary(store: StoreDep) -> DatasetSummary:
+    """Describe the training, validation and test data."""
+    return DatasetSummary(name="UNSW-NB15", **store.report("dataset"))
+
+
+@reports_router.get("/explain/summary")
+def global_explanation(store: StoreDep) -> GlobalExplanation:
+    """Show which features matter most for each class, over many test flows."""
+    return GlobalExplanation(**store.report("explainability"))

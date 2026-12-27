@@ -251,3 +251,6 @@ datasets/processed/*
 # Logs and coverage
 *.log
 coverage/
+
+# The Python rule 'lib/' above must not hide the dashboard's own source code
+!apps/web/src/lib/

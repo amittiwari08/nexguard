@@ -7,7 +7,8 @@ under active development.
 trains and compares six detection models, explains predictions with SHAP and forecasts
 attack volume. The API compares these models, detects attacks and unusual
 traffic in UNSW-NB15-style flows, explains and stores its verdicts, and forecasts attack
-volume. The dashboard still displays sample metrics.
+volume. The dashboard shows these real results on ten pages, and can replay recorded test
+traffic through the detector. No live network is connected.
 
 - [Development progress](docs/DEVELOPMENT_PROGRESS.md)
 - Results: [traditional ML](docs/experiments/classical_ml.md),
@@ -46,6 +47,9 @@ see `services/api/.env.example`. Main endpoints:
 | `POST /api/v1/forecast` | How many attacks are likely in the next 5 minutes? |
 | `GET /api/v1/detections` | Stored verdicts, newest first, with filters |
 | `GET /api/v1/detections/summary` | Stored totals and attack types |
+| `GET /api/v1/replay/flows`, `POST /api/v1/replay/step` | Recorded test traffic, unjudged or judged |
+| `GET /api/v1/replay/forecast` | Forecasts next to what then happened |
+| `GET /api/v1/explain/summary`, `GET /api/v1/dataset` | Global SHAP values and dataset facts |
 | `POST /api/v1/ingest/csv`, `POST /api/v1/process/csv` | Validate or summarise a CSV |
 
 Predictions need the 39 flow features of UNSW-NB15, not the simpler 9-column CSVs. The
@@ -66,6 +70,9 @@ Dashboard, from `apps/web`:
 npm ci
 npm run dev
 ```
+
+It opens at http://localhost:3000 and expects the API at http://127.0.0.1:8000. Set
+`NEXT_PUBLIC_API_URL` in `apps/web/.env.local` to change that.
 
 ## Train the models
 

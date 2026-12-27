@@ -1,6 +1,6 @@
 # Development progress
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 ## Status
 
@@ -14,12 +14,12 @@ Last updated: 2026-12-26
 | 5. Threat forecasting | Done: [results](experiments/forecasting.md) |
 | 6. Explainable AI | Done for XGBoost: [results](experiments/explainability.md) |
 | 7. Model-serving API and database | Done with SQLite; PostgreSQL follows with Docker |
-| 8. Dashboard | Prototype only; its metrics are hardcoded samples |
+| 8. Dashboard | Done: ten pages, all fed by the API |
 | 9. Integration testing | Not started |
 | 10. Docker | Not started |
 | 11. Final documentation | Not started |
 
-The API makes predictions, but the dashboard does not use them yet. Read the
+The dashboard shows results from the API and contains no sample numbers. Read the
 [host check](experiments/deep_learning.md) before quoting any score.
 
 ## Milestone 1: API foundation
@@ -51,6 +51,8 @@ The API makes predictions, but the dashboard does not use them yet. Read the
 | The API runs the forecasting LSTM in NumPy | Loading PyTorch for one tiny model would waste memory; a test proves both give the same answer |
 | SQLite by default, through SQLAlchemy | Needs no setup, and `NEXGUARD_DATABASE_URL` can later name PostgreSQL |
 | A verdict is returned even if storing it fails | An alert matters more than its record; the `stored` field tells the truth |
+| Replay of recorded test traffic instead of "live" data | There is no live network; replayed verdicts are always labelled `replay` |
+| The dashboard polls for replay steps, without WebSockets | The browser sets the pace, so a push channel would add complexity for nothing |
 
 ## Known gaps
 
@@ -58,7 +60,7 @@ The API makes predictions, but the dashboard does not use them yet. Read the
   is really unknown. To be settled in Phase 2.
 - The upload endpoint neither removes nor reports duplicate flows; the ML pipeline does.
 - Uploaded CSVs have 9 columns, while the models need UNSW-NB15's flow features.
-- The dashboard calls `/ingest/csv` only, never `/process/csv`.
+- The dashboard has no automated tests yet; it was checked with a one-off browser script and screenshots.
 - The API has no login or rate limit, so it must not be exposed to a network.
 - Detection history grows without limit; there is no clean-up rule or schema migration yet.
 - Forecasts need per-minute counts from the caller; they are not yet built from history.
@@ -71,5 +73,5 @@ In order, one commit each:
 2. Done: the API loads the saved models and has model information and comparison endpoints.
 3. Done: flow prediction, batch prediction and SHAP explanation endpoints.
 4. Done: anomaly and forecast endpoints, plus stored detection history in a database.
-5. Dashboard: separate pages, with sample metrics replaced by API data.
+5. Done: dashboard with separate pages, and sample metrics replaced by API data.
 6. Docker Compose for the web app, API and PostgreSQL, plus continuous integration.

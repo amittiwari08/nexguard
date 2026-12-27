@@ -1,5 +1,6 @@
 """Response contracts for model information and comparison."""
 
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel
@@ -67,6 +68,29 @@ class ModelDetail(ModelSummary):
     host_check: HostCheck | None
     validation: SplitScores
     test: SplitScores
+
+
+class SplitSummary(BaseModel):
+    rows: int
+    attack_rate: float
+    categories: dict[str, int]
+
+
+class DatasetSummary(BaseModel):
+    name: str
+    validation_start: datetime
+    test_start: datetime
+    exact_duplicates_removed: int
+    features: list[str]
+    splits: dict[str, SplitSummary]
+
+
+class GlobalExplanation(BaseModel):
+    """Average absolute SHAP value of the strongest features, per class."""
+
+    model: str
+    flows_per_group: int
+    mean_absolute_shap_by_class: dict[str, dict[str, float]]
 
 
 class DetectorRow(BaseModel):
