@@ -76,10 +76,9 @@ def data_dir(tmp_path_factory):
 
 
 @pytest.fixture
-def served(data_dir, tmp_path):
+def served(data_dir, database_url):
     """Trained models with a new, empty history for each test."""
-    url = f"sqlite:///{(tmp_path / 'history.db').as_posix()}"
-    settings = Settings(data_dir=data_dir, database_url=url)
+    settings = Settings(data_dir=data_dir, database_url=database_url)
     with TestClient(create_app(settings)) as client:
         yield client
 
@@ -173,9 +172,8 @@ def test_verdict_survives_a_database_problem(served):
     assert (body["attack_type"], body["stored"]) == ("DoS", False)
 
 
-def test_history_survives_a_restart(data_dir, tmp_path):
-    url = f"sqlite:///{(tmp_path / 'kept.db').as_posix()}"
-    settings = Settings(data_dir=data_dir, database_url=url)
+def test_history_survives_a_restart(data_dir, database_url):
+    settings = Settings(data_dir=data_dir, database_url=database_url)
     with TestClient(create_app(settings)) as client:
         client.post("/api/v1/predict", json=make_flow())
     with TestClient(create_app(settings)) as client:

@@ -57,7 +57,7 @@ API documentation has a ready-made example flow to try.
 
 `/predict` and `/predict/batch` store each verdict with a few flow details, but no IP
 addresses. Send `origin=replay` for recorded dataset traffic, so it is never mistaken for
-live traffic. History is kept in a SQLite file in the data folder. The API has no login
+live traffic. History is kept in a SQLite file in the data folder, or in PostgreSQL with Docker. The API has no login
 yet, so keep it on your own computer.
 
 Scores come from the reports in `docs/experiments`. Trained models are optional: without
@@ -73,6 +73,23 @@ npm run dev
 
 It opens at http://localhost:3000 and expects the API at http://127.0.0.1:8000. Set
 `NEXT_PUBLIC_API_URL` in `apps/web/.env.local` to change that.
+
+## Run with Docker
+
+Starts the dashboard, the API and a PostgreSQL database together. Docker Desktop must be
+running. From the repository root:
+
+```powershell
+Copy-Item .env.example .env   # then set the password and data folder in .env
+docker compose up --build --detach --wait
+```
+
+Open http://localhost:3000, or another port if you set `WEB_PORT`. The API uses port 8000,
+so stop a locally started one first. Both can only be reached from your own computer.
+
+`docker compose down` stops everything and keeps the detection history. Adding `--volumes`
+also deletes that history. PostgreSQL keeps its first password, so changing it in `.env`
+later has no effect on an existing database.
 
 ## Train the models
 
@@ -101,3 +118,7 @@ ML tests run from the repository root with
 .\.venv\Scripts\python -m pytest
 .\.venv\Scripts\python -m ruff check .
 ```
+
+GitHub Actions runs these checks on every push. It repeats the API tests on PostgreSQL,
+then starts the Docker stack with a tiny synthetic model and tests it from outside with
+`infra/smoke_test.py`.

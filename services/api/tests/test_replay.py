@@ -15,7 +15,7 @@ TEST_START = pd.Timestamp("2015-02-18T10:00Z")
 
 
 @pytest.fixture
-def recorded(tmp_path):
+def recorded(tmp_path, database_url):
     save_detector(tmp_path / "models", "xgboost_no_ttl")
     save_forecaster(tmp_path / "models")
     folder = tmp_path / "processed" / "unsw-nb15"
@@ -31,7 +31,8 @@ def recorded(tmp_path):
     pd.DataFrame({"DoS": 2, "Normal": 9}, index=minutes).to_parquet(
         folder / "minutes.parquet"
     )
-    with TestClient(create_app(Settings(data_dir=tmp_path))) as client:
+    settings = Settings(data_dir=tmp_path, database_url=database_url)
+    with TestClient(create_app(settings)) as client:
         yield client
 
 

@@ -1,6 +1,6 @@
 # Development progress
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 ## Status
 
@@ -13,10 +13,10 @@ Last updated: 2026-12-27
 | 4. Deep learning | Done: [results](experiments/deep_learning.md) |
 | 5. Threat forecasting | Done: [results](experiments/forecasting.md) |
 | 6. Explainable AI | Done for XGBoost: [results](experiments/explainability.md) |
-| 7. Model-serving API and database | Done with SQLite; PostgreSQL follows with Docker |
+| 7. Model-serving API and database | Done: SQLite by default, PostgreSQL in Docker |
 | 8. Dashboard | Done: ten pages, all fed by the API |
-| 9. Integration testing | Not started |
-| 10. Docker | Not started |
+| 9. Integration testing | In progress: CI checks the web app, API and database together |
+| 10. Docker | Written; first real image builds happen in CI |
 | 11. Final documentation | Not started |
 
 The dashboard shows results from the API and contains no sample numbers. Read the
@@ -53,6 +53,10 @@ The dashboard shows results from the API and contains no sample numbers. Read th
 | A verdict is returned even if storing it fails | An alert matters more than its record; the `stored` field tells the truth |
 | Replay of recorded test traffic instead of "live" data | There is no live network; replayed verdicts are always labelled `replay` |
 | The dashboard polls for replay steps, without WebSockets | The browser sets the pace, so a push channel would add complexity for nothing |
+| Compose opens ports on this computer only | The API has no login |
+| Models and data are mounted read-only, not copied into images | Images stay small, and no dataset or model is published by accident |
+| CI runs the API tests on both SQLite and PostgreSQL | The two databases differ, for example in how strictly they check text lengths |
+| CI's Docker check uses a tiny model made from synthetic flows | The real models are not in Git; this checks the wiring, not accuracy |
 
 ## Known gaps
 
@@ -63,6 +67,8 @@ The dashboard shows results from the API and contains no sample numbers. Read th
 - The dashboard has no automated tests yet; it was checked with a one-off browser script and screenshots.
 - The API has no login or rate limit, so it must not be exposed to a network.
 - Detection history grows without limit; there is no clean-up rule or schema migration yet.
+- Docker was not running on the development laptop, so the images have only been built
+  by CI. They have not been tried there with the real models.
 - Forecasts need per-minute counts from the caller; they are not yet built from history.
 
 ## Next milestones
@@ -74,4 +80,4 @@ In order, one commit each:
 3. Done: flow prediction, batch prediction and SHAP explanation endpoints.
 4. Done: anomaly and forecast endpoints, plus stored detection history in a database.
 5. Done: dashboard with separate pages, and sample metrics replaced by API data.
-6. Docker Compose for the web app, API and PostgreSQL, plus continuous integration.
+6. Done: Docker Compose for the web app, API and PostgreSQL, plus continuous integration.

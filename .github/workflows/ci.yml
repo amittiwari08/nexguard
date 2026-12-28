@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: nexguard_test
+          # A throwaway database that exists only while this job runs.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            services/api/requirements*.txt
+            ml/requirements.txt
+      - run: >-
+          pip install -r services/api/requirements-dev.txt -r ml/requirements.txt
+          --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: ruff check .
+      - name: ML tests
+        run: python -m pytest
+      - name: API tests with SQLite
+        working-directory: services/api
+        run: python -m pytest
+      - name: API tests with PostgreSQL
+        working-directory: services/api
+        env:
+          NEXGUARD_TEST_DATABASE_URL: postgresql+psycopg://postgres@localhost:5432/nexguard_test
+        run: python -m pytest
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npx eslint src
+      - run: npm run build
+      # After the build, which generates some of Next.js's types.
+      - run: npx tsc --noEmit
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      POSTGRES_PASSWORD: onlyForThisTestRun
+      NEXGUARD_DATA_DIR: ${{ github.workspace }}/ci-data
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose build
+      - name: Make a tiny model from synthetic flows
+        run: |
+          mkdir ci-data
+          docker run --rm --user root -v "$PWD/services/api/tests:/nexguard/services/api/tests:ro" \
+            -v "$PWD/ci-data:/data" nexguard-api sh -c \
+            "pip install --quiet pytest httpx2 && python -c \"from pathlib import Path; import app; from tests.test_predictions import save_detector; save_detector(Path('/data/models'), 'xgboost_no_ttl')\""
+      - run: docker compose up --detach --wait --wait-timeout 180
+      - run: python3 infra/smoke_test.py
+      - name: History survives new containers
+        run: |
+          docker compose down
+          docker compose up --detach --wait --wait-timeout 180
+          python3 infra/smoke_test.py --expect-stored 1
+      - if: failure()
+        run: docker compose logs

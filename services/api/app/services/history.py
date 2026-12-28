@@ -158,6 +158,7 @@ def open_history(settings: Settings) -> DetectionHistory:
     if url is None:
         settings.data_dir.mkdir(parents=True, exist_ok=True)
         url = f"sqlite:///{(settings.data_dir / 'nexguard.db').as_posix()}"
-    engine = create_engine(url)
+    # The check replaces connections that broke, for example in a database restart.
+    engine = create_engine(url, pool_pre_ping=True)
     logger.info("Detection history: %s", loggable(url))
     return DetectionHistory(engine)

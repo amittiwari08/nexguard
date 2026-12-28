@@ -1,0 +1,52 @@
+# Every port is opened on this computer only, because the API has no login yet.
+name: nexguard
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: nexguard
+      POSTGRES_DB: nexguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set it}
+    volumes:
+      - history:/var/lib/postgresql/data
+    healthcheck:
+      # -h avoids a false "ready" from the temporary server used during first set-up.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "nexguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    environment:
+      NEXGUARD_DATA_DIR: /data
+      NEXGUARD_DATABASE_URL: postgresql+psycopg://nexguard:${POSTGRES_PASSWORD}@db:5432/nexguard
+      NEXGUARD_CORS_ORIGINS: '["http://localhost:${WEB_PORT:-3000}","http://127.0.0.1:${WEB_PORT:-3000}"]'
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Trained models and recorded traffic stay on the host and cannot be changed.
+      - type: bind
+        source: ${NEXGUARD_DATA_DIR:?Set it in .env to your nexguard-data folder}
+        target: /data
+        read_only: true
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: apps/web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  history:

@@ -1,0 +1,9 @@
+# Send Docker only what the API image needs; secrets and data are never included.
+*
+!docs/data
+!docs/experiments
+!ml
+!services/api/app
+!services/api/requirements.txt
+ml/tests
+**/__pycache__
