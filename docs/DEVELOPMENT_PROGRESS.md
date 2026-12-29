@@ -1,13 +1,13 @@
 # Development progress
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 ## Status
 
 | Phase | State |
 | --- | --- |
 | 0. Repository audit | Done: [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) |
-| 1. Project foundation | In progress: API foundation done |
+| 1. Project foundation | Done |
 | 2. Dataset engineering | Done for UNSW-NB15 |
 | 3. Traditional ML | Done: [results](experiments/classical_ml.md) |
 | 4. Deep learning | Done: [results](experiments/deep_learning.md) |
@@ -16,8 +16,8 @@ Last updated: 2026-12-28
 | 7. Model-serving API and database | Done: SQLite by default, PostgreSQL in Docker |
 | 8. Dashboard | Done: ten pages, all fed by the API |
 | 9. Integration testing | In progress: CI checks the web app, API and database together |
-| 10. Docker | Written; first real image builds happen in CI |
-| 11. Final documentation | Not started |
+| 10. Docker | Done: CI builds the images and tests the stack; not yet tried with the real models |
+| 11. Final documentation | Done: [architecture](ARCHITECTURE.md) and [interview guide](INTERVIEW_GUIDE.md) |
 
 The dashboard shows results from the API and contains no sample numbers. Read the
 [host check](experiments/deep_learning.md) before quoting any score.
@@ -61,7 +61,7 @@ The dashboard shows results from the API and contains no sample numbers. Read th
 ## Known gaps
 
 - Flows with zero duration get a rate of 0, which looks like "idle" when the rate
-  is really unknown. To be settled in Phase 2.
+  is really unknown.
 - The upload endpoint neither removes nor reports duplicate flows; the ML pipeline does.
 - Uploaded CSVs have 9 columns, while the models need UNSW-NB15's flow features.
 - The dashboard has no automated tests yet; it was checked with a one-off browser script and screenshots.
@@ -81,3 +81,5 @@ In order, one commit each:
 4. Done: anomaly and forecast endpoints, plus stored detection history in a database.
 5. Done: dashboard with separate pages, and sample metrics replaced by API data.
 6. Done: Docker Compose for the web app, API and PostgreSQL, plus continuous integration.
+7. Done: architecture, SHAP learning notes, and the resume and interview guide.
+8. Automated dashboard tests, run by CI.

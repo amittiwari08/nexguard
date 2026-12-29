@@ -17,12 +17,12 @@ Audited on 2026-12-24 at commit `db1ff74`, before any changes.
 | --- | --- | --- |
 | High | Epoch-second timestamps parsed as 1970 | Fixed in milestone 1 |
 | High | `03/07/2017` (3 July) parsed as 7 March | Fixed in milestone 1 |
-| High | Dashboard metrics, events and risk scores are hardcoded (labelled as samples) | Phase 8 |
+| High | Dashboard metrics, events and risk scores are hardcoded (labelled as samples) | Fixed in milestone 5 |
 | Medium | CPU-bound parsing blocked the API event loop | Fixed in milestone 1 |
-| Medium | All seven navigation items show the same page; search, notifications and the 1H/24H/7D filter do nothing | Phase 8 |
+| Medium | All seven navigation items show the same page; search, notifications and the 1H/24H/7D filter do nothing | Fixed in milestone 5 |
 | Medium | No automated tests | Started in milestone 1 |
-| Medium | Zero-duration flows get a rate of 0 | Phase 2 |
-| Low | Page title is still "Create Next App" | Phase 8 |
+| Medium | Zero-duration flows get a rate of 0 | Open |
+| Low | Page title is still "Create Next App" | Fixed in milestone 5 |
 
 ## Reused
 

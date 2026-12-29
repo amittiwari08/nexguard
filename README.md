@@ -10,7 +10,12 @@ traffic in UNSW-NB15-style flows, explains and stores its verdicts, and forecast
 volume. The dashboard shows these real results on ten pages, and can replay recorded test
 traffic through the detector. No live network is connected.
 
-- [Development progress](docs/DEVELOPMENT_PROGRESS.md)
+- [Architecture](docs/ARCHITECTURE.md) and [development progress](docs/DEVELOPMENT_PROGRESS.md)
+- [Resume and interview guide](docs/INTERVIEW_GUIDE.md), and learning notes on
+  [traditional ML](docs/learning/classical-ml.md),
+  [deep learning](docs/learning/deep-learning.md),
+  [forecasting](docs/learning/forecasting.md) and
+  [SHAP](docs/learning/explainability.md)
 - Results: [traditional ML](docs/experiments/classical_ml.md),
   [deep learning](docs/experiments/deep_learning.md), including an important limitation of
   the dataset, [forecasting](docs/experiments/forecasting.md) and
