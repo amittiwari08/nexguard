@@ -34,7 +34,7 @@ network is connected.**
 | How many attacks are coming? | An LSTM estimates the volume for the next 5 minutes |
 
 ```mermaid
-flowchart LR
+flowchart TB
     flow([Network flow<br/>39 features]) --> clean[Clean]
     clean --> detect{XGBoost}
     detect -->|normal| store[(Detection<br/>history)]
