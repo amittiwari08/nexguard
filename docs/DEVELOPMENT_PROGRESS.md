@@ -15,7 +15,7 @@ Last updated: 2026-12-29
 | 6. Explainable AI | Done for XGBoost: [results](experiments/explainability.md) |
 | 7. Model-serving API and database | Done: SQLite by default, PostgreSQL in Docker |
 | 8. Dashboard | Done: ten pages, all fed by the API |
-| 9. Integration testing | In progress: CI checks the web app, API and database together |
+| 9. Integration testing | Done: CI tests each part, then checks the web app, API and database together |
 | 10. Docker | Done: CI builds the images and tests the stack; not yet tried with the real models |
 | 11. Final documentation | Done: [architecture](ARCHITECTURE.md) and [interview guide](INTERVIEW_GUIDE.md) |
 
@@ -57,6 +57,7 @@ The dashboard shows results from the API and contains no sample numbers. Read th
 | Models and data are mounted read-only, not copied into images | Images stay small, and no dataset or model is published by accident |
 | CI runs the API tests on both SQLite and PostgreSQL | The two databases differ, for example in how strictly they check text lengths |
 | CI's Docker check uses a tiny model made from synthetic flows | The real models are not in Git; this checks the wiring, not accuracy |
+| Dashboard tests run in happy-dom, not a real browser | Fast and light enough for the 8 GB laptop; the trade-off is that layout is not checked |
 
 ## Known gaps
 
@@ -64,7 +65,8 @@ The dashboard shows results from the API and contains no sample numbers. Read th
   is really unknown.
 - The upload endpoint neither removes nor reports duplicate flows; the ML pipeline does.
 - Uploaded CSVs have 9 columns, while the models need UNSW-NB15's flow features.
-- The dashboard has no automated tests yet; it was checked with a one-off browser script and screenshots.
+- Dashboard tests use a simulated browser and a fake API. They do not check layout or
+  charts, or notice if the real API changes its response format.
 - The API has no login or rate limit, so it must not be exposed to a network.
 - Detection history grows without limit; there is no clean-up rule or schema migration yet.
 - Docker was not running on the development laptop, so the images have only been built
@@ -82,4 +84,4 @@ In order, one commit each:
 5. Done: dashboard with separate pages, and sample metrics replaced by API data.
 6. Done: Docker Compose for the web app, API and PostgreSQL, plus continuous integration.
 7. Done: architecture, SHAP learning notes, and the resume and interview guide.
-8. Automated dashboard tests, run by CI.
+8. Done: automated dashboard tests, run by CI.

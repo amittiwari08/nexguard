@@ -17,7 +17,7 @@ Python, scikit-learn, XGBoost, PyTorch, FastAPI, PostgreSQL, Next.js, Docker, Gi
 - Forecast attack volume for the next 5 minutes with an LSTM: 58% lower mean error than
   repeating the last 5 minutes, checked across five random seeds.
 - Served predictions and SHAP explanations through FastAPI and a ten-page dashboard, with
-  156 automated tests and a CI pipeline that starts the full Docker stack.
+  175 automated tests and a CI pipeline that starts the full Docker stack.
 
 Choose three or four bullets, and only ones you can explain without notes.
 
@@ -75,8 +75,8 @@ Both call the same cleaning code. The forecasting LSTM runs in NumPy when served
 proves that it gives the same answer as PyTorch.
 
 **What would you do next?**
-Test on a second dataset from another network, such as CIC-IDS2017. Then add a login,
-clean-up of old detections and automated dashboard tests.
+Test on a second dataset from another network, such as CIC-IDS2017. Then add a login
+and clean-up of old detections.
 
 **Did you use AI tools?**
 Answer truthfully: yes, an AI coding assistant helped write this project, and its commits

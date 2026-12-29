@@ -124,6 +124,9 @@ ML tests run from the repository root with
 .\.venv\Scripts\python -m ruff check .
 ```
 
+Dashboard tests run from `apps/web` with `npm test`. They use a simulated browser and a
+fake API, so nothing else needs to be running.
+
 GitHub Actions runs these checks on every push. It repeats the API tests on PostgreSQL,
 then starts the Docker stack with a tiny synthetic model and tests it from outside with
 `infra/smoke_test.py`.
